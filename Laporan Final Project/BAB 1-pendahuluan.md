@@ -11,7 +11,7 @@ Layanan Tugas Akhir merupakan salah satu layanan akademik inti pada platform *Sm
 - pengaturan jadwal seminar dan sidang akhir, serta
 - pencatatan nilai hasil penilaian.
 
-Pengguna utama layanan ini mencakup mahasiswa tingkat akhir, dosen pembimbing dan penguji, ketua program studi, staf administrasi akademik, serta tim pengelola TI *Smart Campus* UMI.
+Pengguna utama layanan ini mencakup mahasiswa tingkat akhir, dosen pembimbing dan penguji, ketua program studi, staf administrasi akademik.
 
 ### Masalah Utama, Dampak, dan Bukti Riil
 
