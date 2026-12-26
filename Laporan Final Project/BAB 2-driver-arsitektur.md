@@ -111,9 +111,6 @@
 
 ---
 
-# BAB II  /  LANJUTAN
-## Prioritas dan daftar driver
-
 ### 2.2 Utility tree (prioritas)
 
 | Atribut | Penyempurnaan | ID QA | Penting / sulit | Alasan |
