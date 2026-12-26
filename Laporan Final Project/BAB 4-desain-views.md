@@ -36,7 +36,7 @@ Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) m
 *Gambar 4.5 Class Diagram Domain (UML 2.5.1)* • `UC-01..04`, `QA-01`, `QA-04`, `QA-05` • Memuat kompartemen atribut/operasi, visibilitas, tipe, kardinalitas, komposisi, dan relasi entitas inti[cite: 1, 2]. *(Sumber: `diagrams/src/04-1-5-class-diagram.puml`.)*
 
 #### 4.1.6 Component diagram
-![Component Diagram Modular Monolith](../diagrams/exports/04-1-6-component-diagram.png)
+![Diagram Component](../diagram-projek-final/diagram%20Component.drawio.png)
 
 *Gambar 4.6 Component Diagram (UML 2.5.1)* • `CON-01`, `QA-01`, `QA-03`, `QA-05`, `QA-06` • Menunjukkan kontrak *provided/required interface* antar-komponen dan konektor menuju *SIMProdi Adapter* serta *Object Storage*. *(Sumber: `diagrams/src/04-1-6-component-diagram.puml`.)*
 
