@@ -112,7 +112,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Repositori Berversi, Logbook & Rich-Text](../diagram-projek-final/diagram%20Repositori%20Berversi,%20*Logbook*%20&%20*Rich-Text*.drawio.png)
+![Diagram Repositori Berversi, Logbook & Rich-Text](../diagram-projek-final/diagram%20Repositori%20Berversi,%20Logbook%20%26%20Rich-Text.drawio.png)
 
 *Gambar 3.2 Sketsa Arsitektur Iterasi 2* • `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` • Memperlihatkan penyatuan repositori dokumen, *logbook*, *rich-text sanitizer*, dan katalog template dalam *modular monolith*. *(Sumber diagram: `diagrams/src/03b-iterasi-2.puml`.)*
 
@@ -172,7 +172,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Auto-Save, Pre-Submit Gate & Audit Log](../diagram-projek-final/*diagram%20Auto-Save*,%20*Pre-Submit%20Gate*%20&%20*Audit%20Log*.png)
+![Diagram Auto-Save, Pre-Submit Gate & Audit Log](../diagram-projek-final/diagram%20Auto-Save,%20Pre-Submit%20Gate%20%26%20Audit%20Log.drawio.png)
 
 *Gambar 3.3 Sketsa Arsitektur Iterasi 3* • `UC-04`, `QA-02`, `QA-05`, `CRN-03` • Memperlihatkan mekanisme *auto-save* hibrida, *pre-submit confirmation*, *RBAC Guard*, dan *append-only audit log*.
 
@@ -229,7 +229,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Penjadwalan, Change Request & Rule Engine](../diagram-projek-final/diagram%20Penjadwalan,%20*Change%20Request*%20&%20*Rule%20Engine*.png)
+![Diagram Penjadwalan, Change Request & Rule Engine](../diagram-projek-final/diagram%20Penjadwalan,%20Change%20Request%20%26%20Rule%20Engine.drawio.png)
 
 *Gambar 3.4 Sketsa Arsitektur Iterasi 4* • `UC-03`, `QA-04`, `QA-06`, `CON-04` • Memperlihatkan deteksi bentrok jadwal, *workflow* pergantian penguji dengan perlindungan SK lama, serta *rule engine* terisolasi.
 
