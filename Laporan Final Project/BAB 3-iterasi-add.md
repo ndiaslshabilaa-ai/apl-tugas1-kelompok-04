@@ -112,7 +112,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Repositori Berversi, Logbook & Rich-Text](../diagram-projek-final/diagram%20Repositori%20Berversi,%20*Logbook*%20&%20*Rich-Text*.png)
+![Diagram Repositori Berversi, Logbook & Rich-Text](../diagram-projek-final/diagram%20Repositori%20Berversi,%20*Logbook*%20&%20*Rich-Text*.drawio.png)
 
 *Gambar 3.2 Sketsa Arsitektur Iterasi 2* • `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` • Memperlihatkan penyatuan repositori dokumen, *logbook*, *rich-text sanitizer*, dan katalog template dalam *modular monolith*. *(Sumber diagram: `diagrams/src/03b-iterasi-2.puml`.)*
 
