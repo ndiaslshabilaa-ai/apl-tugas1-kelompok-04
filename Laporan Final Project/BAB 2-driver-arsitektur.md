@@ -43,3 +43,5 @@ Setiap skenario ditulis dengan format enam bagian (sumber, stimulus, artefak, li
 - **Artefak:** *API Gateway*, layanan pendaftaran, antrean pemrosesan, dan penyimpanan objek dokumen.
 - **Lingkungan:** Beban puncak (*peak hours* pendaftaran akademik).
 - **Respons:** Sistem menerima permintaan secara terukur, mengantrekan proses berat secara asinkron, dan meng
+
+![Diagram Konteks](../diagram-projek-final/Diagram%20Utility%20Tree.drawio.png)
