@@ -51,7 +51,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Struktur Dasar Modular Monolith & Async Upload](../diagram-projek-final/diagram%20Struktur%20Dasar%20Modular%20Monolith%20&%20Async%20Upload.drawio.png
+![Diagram Struktur Dasar Modular Monolith & Async Upload](../diagram-projek-final/diagram%20Struktur%20Dasar%20Modular%20Monolith%20%26%20Async%20Upload.png)
 
 *Gambar 3.1 Sketsa Arsitektur Iterasi 1* • `QA-03`, `CON-01`, `CON-03`, `CRN-01` • Memperlihatkan pemisahan beban unggah via *presigned URL* ke *object storage*, antrean asinkron, dan *adapter* ke *SIMProdi*.
 
