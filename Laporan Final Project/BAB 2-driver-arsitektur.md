@@ -87,7 +87,7 @@ Skenario atribut kualitas disusun dengan format **enam bagian** (Sumber, Stimulu
 
 *Utility Tree* memetakan hierarki dari atribut kualitas ISO/IEC 25010 menuju penyempurnaan spesifik dan skenario `QA-xx`. Setiap skenario dinilai berdasarkan **Kepentingan Bisnis** dan **Kesulitan Teknis** dengan skala **H** (*High*), **M** (*Medium*), dan **L** (*Low*). Pasangan **(H, H)** dan **(H, M)** ditetapkan sebagai *Architecturally Significant Requirements* (ASR) utama pada iterasi ADD 3.0[cite: 1].
 
-![Utility Tree Subsistem Assignment & Assessment](../diagrams/exports/02-utility-tree.png)
+![Diagram Utility Tree](../diagram-projek-final/diagram%20Utility%20Tree.drawio.png)
 
 *(Catatan: File sumber PlantUML disimpan di `diagrams/src/02-utility-tree.puml` dan hasil ekspor gambar di `diagrams/exports/02-utility-tree.png`.)*
 
