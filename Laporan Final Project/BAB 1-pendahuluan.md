@@ -25,7 +25,7 @@ Bukti empiris dikumpulkan melalui wawancara langsung terhadap empat responden an
 ### 1.3 Ruang lingkup dan stakeholder
 
 **Termasuk (*In-Scope*):**
-- Pengajuan judul, validasi bidang ilmu/kuota, penetapan pembimbing, dan aksi persetujuan *mobile* (`UC-01`)[cite: 1, 2].
+- Pengajuan judul, validasi bidang ilmu/kuota, penetapan pembimbing, dan aksi persetujuan *mobile* (`UC-01`).
 - Repositori draf/revisi terpusat, *logbook* digital, dan *auto-save* formulir (`UC-02`).
 - Integrasi dokumen ujian/Berita Acara, deteksi bentrok jadwal, dan alur pergantian penguji (`UC-03`).
 - Kontrol input nilai presisi, *preserve formatting* komentar, konfirmasi *pre-submit*, dan *audit log* (`UC-04`).
