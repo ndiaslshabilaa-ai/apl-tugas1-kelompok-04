@@ -1,0 +1,246 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="_WEXgaiattF57knfBo44">
+    <mxGraphModel dx="4981" dy="609" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml Use_Case_Diagram\ntitle Gambar 4.4 Use Case Diagram (UML 2.5.1) [UC-01..04]\n\nleft to right direction\nskinparam dpi 150\nskinparam backgroundColor #FFFFFF\nskinparam defaultFontName Arial\nskinparam defaultFontSize 11\nskinparam shadowing false\n\nactor \&quot;Mahasiswa\&quot; as mhs\nactor \&quot;Dosen Pembimbing\&quot; as pemb\nactor \&quot;Dosen Penguji\&quot; as peng\nactor \&quot;Ketua Prodi\&quot; as kaprodi\nactor \&quot;Staf Akademik\&quot; as staf\nactor \&quot;Admin TI\&quot; as admin\nactor \&quot;SIMProdi\&quot; as sim\n\nrectangle \&quot;Subsistem Assignment &amp; Assessment\&quot; {\n  usecase \&quot;UC-01: Ajukan Judul &amp;\\nPenetapan Pembimbing\&quot; as UC1\n  usecase \&quot;Validasi Kuota &amp;\\nBidang Ilmu\&quot; as INC1\n  usecase \&quot;Mobile Approval\\nPembimbing\&quot; as EXT1\n\n  usecase \&quot;UC-02: Kelola Draf,\\nRevisi &amp; Logbook\&quot; as UC2\n  usecase \&quot;Auto-Save Draf\\nBerkala\&quot; as EXT2\n\n  usecase \&quot;UC-03: Akses Dokumen\\nUjian/BA &amp; Jadwal\&quot; as UC3\n  usecase \&quot;Deteksi Konflik\\nJadwal Otomatis\&quot; as INC2\n  usecase \&quot;Ajukan Pergantian\\nPenguji / SK\&quot; as EXT3\n\n  usecase \&quot;UC-04: Input Nilai &amp;\\nPre-Submit Approval\&quot; as UC4\n  usecase \&quot;Catat Immutable\\nAudit Log\&quot; as INC3\n}\n\nmhs -- UC1\nmhs -- UC2\npemb -- UC1\npemb -- UC2\npeng -- UC3\npeng -- UC4\nkaprodi -- UC1\nkaprodi -- UC3\nstaf -- UC3\nstaf -- UC4\nadmin -- UC3\nUC1 -- sim\nUC3 -- sim\n\nUC1 ..&gt; INC1 : &lt;&lt;include&gt;&gt;\nEXT1 ..&gt; UC1 : &lt;&lt;extend&gt;&gt;\nEXT2 ..&gt; UC2 : &lt;&lt;extend&gt;&gt;\nUC3 ..&gt; INC2 : &lt;&lt;include&gt;&gt;\nEXT3 ..&gt; UC3 : &lt;&lt;extend&gt;&gt;\nUC4 ..&gt; INC3 : &lt;&lt;include&gt;&gt;\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="rtAujX8pEmg7rACcFXMe-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Subsistem Assignment &amp; Assessment" plantUmlId="rect_0" plantUmlBaseStyle="swimlane;collapsible=0;startSize=26;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;fontColor=#000000;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Subsistem Assignment &amp; Assessment" id="rtAujX8pEmg7rACcFXMe-2">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="swimlane;collapsible=0;startSize=26;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;fontColor=#000000;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="831.7" width="880" x="168.54" y="127.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UC-04: Input Nilai &amp;amp;&lt;br&gt;Pre-Submit Approval" plantUmlId="uc_1" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=0.97;shadow=0;fontFamily=Arial;" plantUmlBaseValue="UC-04: Input Nilai &amp;amp;&lt;br&gt;Pre-Submit Approval" id="rtAujX8pEmg7rACcFXMe-3">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=0.97;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="52" width="207" x="34.45999999999998" y="352.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Mobile Approval&lt;br&gt;Pembimbing" plantUmlId="uc_3" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=3.71;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Mobile Approval&lt;br&gt;Pembimbing" id="rtAujX8pEmg7rACcFXMe-5">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=3.71;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="50" width="158" x="471.46" y="452.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ajukan Pergantian&lt;br&gt;Penguji / SK" plantUmlId="uc_4" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=4.13;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Ajukan Pergantian&lt;br&gt;Penguji / SK" id="rtAujX8pEmg7rACcFXMe-6">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=4.13;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="50" width="173" x="501.46000000000004" y="702.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Catat Immutable&lt;br&gt;Audit Log" plantUmlId="uc_5" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=5.39;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Catat Immutable&lt;br&gt;Audit Log" id="rtAujX8pEmg7rACcFXMe-7">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=5.39;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="155" x="281.46" y="482.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UC-02: Kelola Draf,&lt;br&gt;Revisi &amp;amp; Logbook" plantUmlId="uc_6" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=1.86;shadow=0;fontFamily=Arial;" plantUmlBaseValue="UC-02: Kelola Draf,&lt;br&gt;Revisi &amp;amp; Logbook" id="rtAujX8pEmg7rACcFXMe-8">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=1.86;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="51" width="189" x="366.5" y="210.75" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UC-01: Ajukan Judul &amp;amp;&lt;br&gt;Penetapan Pembimbing" plantUmlId="uc_7" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=0.63;shadow=0;fontFamily=Arial;" plantUmlBaseValue="UC-01: Ajukan Judul &amp;amp;&lt;br&gt;Penetapan Pembimbing" id="rtAujX8pEmg7rACcFXMe-9">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=0.63;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="52" width="232" x="345" y="342.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UC-03: Akses Dokumen&lt;br&gt;Ujian/BA &amp;amp; Jadwal" plantUmlId="uc_8" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=2.48;shadow=0;fontFamily=Arial;" plantUmlBaseValue="UC-03: Akses Dokumen&lt;br&gt;Ujian/BA &amp;amp; Jadwal" id="rtAujX8pEmg7rACcFXMe-10">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=2.48;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="51" width="219" x="371.46" y="600.75" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Validasi Kuota &amp;amp;&lt;br&gt;Bidang Ilmu" plantUmlId="uc_9" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=3.74;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Validasi Kuota &amp;amp;&lt;br&gt;Bidang Ilmu" id="rtAujX8pEmg7rACcFXMe-11">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=3.74;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="50" width="154" x="581.46" y="222.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Deteksi Konflik&lt;br&gt;Jadwal Otomatis" plantUmlId="uc_10" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=1.68;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Deteksi Konflik&lt;br&gt;Jadwal Otomatis" id="rtAujX8pEmg7rACcFXMe-12">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingBottom=1.68;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="51" width="165" x="241.45999999999998" y="701.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«include»" plantUmlId="rel_43" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="rtAujX8pEmg7rACcFXMe-45">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-3" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-7">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«extend»" plantUmlId="rel_39" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«extend»" id="rtAujX8pEmg7rACcFXMe-41">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-5" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-9">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«extend»" plantUmlId="rel_42" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«extend»" id="rtAujX8pEmg7rACcFXMe-44">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-6" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«include»" plantUmlId="rel_38" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="rtAujX8pEmg7rACcFXMe-40">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-9" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-11">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«include»" plantUmlId="rel_41" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="rtAujX8pEmg7rACcFXMe-43">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-10" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-12">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Auto-Save Draf&lt;br&gt;Berkala" plantUmlId="uc_2" plantUmlBaseStyle="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=6.26;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Auto-Save Draf&lt;br&gt;Berkala" id="rtAujX8pEmg7rACcFXMe-4">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-2" style="ellipse;html=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontColor=#000000;fontSize=11;spacingTop=6.26;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="48" width="143" x="389.5" y="92.05000000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="«extend»" plantUmlId="rel_40" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«extend»" id="rtAujX8pEmg7rACcFXMe-42">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-4" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_26" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-28">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-2" source="rtAujX8pEmg7rACcFXMe-4" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_11" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-13">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40" y="276.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Mahasiswa" plantUmlId="actorlbl_12" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Mahasiswa" id="rtAujX8pEmg7rACcFXMe-14">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-13" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="83" x="-21.5" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_13" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-15">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40.099999999999994" y="389.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dosen Pembimbing" plantUmlId="actorlbl_14" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Dosen Pembimbing" id="rtAujX8pEmg7rACcFXMe-16">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-15" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="137" x="-48.5" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_15" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-17">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40.2" y="502.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dosen Penguji" plantUmlId="actorlbl_16" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Dosen Penguji" id="rtAujX8pEmg7rACcFXMe-18">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-17" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="104" x="-32" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_17" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-19">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40.3" y="615.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ketua Prodi" plantUmlId="actorlbl_18" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Ketua Prodi" id="rtAujX8pEmg7rACcFXMe-20">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-19" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="88" x="-24" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_19" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-21">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40.400000000000006" y="728.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Staf Akademik" plantUmlId="actorlbl_20" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Staf Akademik" id="rtAujX8pEmg7rACcFXMe-22">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-21" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="109" x="-34.5" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_21" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-23">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="40.5" y="841.7" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Admin TI" plantUmlId="actorlbl_22" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="Admin TI" id="rtAujX8pEmg7rACcFXMe-24">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-23" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="70" x="-15" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="actor_23" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-25">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="shape=umlActor;html=1;fillColor=#F1F1F1;strokeColor=#181818;fontColor=#000000;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="60" width="40" x="1105.4599999999998" y="363.2" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SIMProdi" plantUmlId="actorlbl_24" plantUmlBaseStyle="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" plantUmlBaseValue="SIMProdi" id="rtAujX8pEmg7rACcFXMe-26">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-25" style="text;html=1;align=center;verticalAlign=middle;spacingBottom=1;fontColor=#000000;fontSize=11;part=1;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="17" width="73" x="-16.5" y="62" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_25" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-27">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-13" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-9">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_27" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-29">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-15" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-9">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_28" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-30">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-15" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_29" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-31">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-17" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_30" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-32">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-17" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-3">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_31" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-33">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-19" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-9">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_32" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-34">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-19" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_33" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-35">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-21" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_34" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-36">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-21" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-3">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_35" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-37">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-23" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_36" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-38">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-9" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-25">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="rel_37" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="rtAujX8pEmg7rACcFXMe-39">
+          <mxCell edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-10" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-25">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Gambar 4.4 Use Case Diagram (UML 2.5.1) [UC-01..04]" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" plantUmlBaseValue="Gambar 4.4 Use Case Diagram (UML 2.5.1) [UC-01..04]" id="rtAujX8pEmg7rACcFXMe-46">
+          <mxCell parent="rtAujX8pEmg7rACcFXMe-1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="24" width="403" x="375.2799999999998" y="90" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="rtAujX8pEmg7rACcFXMe-47" edge="1" parent="rtAujX8pEmg7rACcFXMe-1" source="rtAujX8pEmg7rACcFXMe-13" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=11;edgeStyle=none;rounded=0;html=1;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="rtAujX8pEmg7rACcFXMe-4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="305" as="sourcePoint" />
+            <mxPoint x="537" y="278" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
