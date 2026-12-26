@@ -107,7 +107,7 @@
 
 ![Diagram Utility Tree](../diagram-projek-final/diagram%20Utility%20Tree.drawio.png)
 
-*Gambar 2.1 Utility Tree Subsistem Assignment & Assessment* • `QA-01`–`QA-06` • Hierarki atribut kualitas ISO/IEC 25010 menuju penyempurnaan dan penentuan ASR utama berdasarkan penilaian Kepentingan Bisnis dan Kesulitan Teknis (`H/M/L`). *(Sumber diagram PlantUML: `diagrams/src/02-utility-tree.puml`.)*
+*Gambar 2.1 Utility Tree Subsistem Assignment & Assessment* • `QA-01`–`QA-06` • Hierarki atribut kualitas ISO/IEC 25010 menuju penyempurnaan dan penentuan ASR utama berdasarkan penilaian Kepentingan Bisnis dan Kesulitan Teknis (`H/M/L`).
 
 ---
 
