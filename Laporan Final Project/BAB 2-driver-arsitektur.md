@@ -1,5 +1,4 @@
-# BAB II  /  LANGKAH 1 ADD
-## Driver arsitektur
+# BAB II Driver arsitektur
 
 ### 2.1 Kebutuhan fungsional utama (Primary Functionality)
 
