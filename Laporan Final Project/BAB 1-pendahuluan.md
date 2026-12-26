@@ -13,8 +13,6 @@ Bukti empiris dikumpulkan melalui wawancara langsung terhadap empat responden an
 - **R-PENG-01** (Dosen Penguji): Dokumen ujian belum terintegrasi penuh di sistem (mengandalkan *chat*/Berita Acara); kontrol nilai berbasis *range* mudah bergeser; format baris komentar hilang di sisi mahasiswa; jadwal menguji sering bentrok; pergantian penguji masih manual; belum ada konfirmasi/*approval* sebelum *submit* nilai.
 - **R-PEMB-01** (Dosen Pembimbing): *Tesis apps* efektif pada SK, jadwal, dan penilaian ujian, tetapi pemeriksaan draf, riwayat revisi, dan *logbook* masih manual/tersebar; kuota terlihat jelas, namun kesesuaian bidang ilmu menghambat penetapan SK; mengusulkan tombol terima/tolak cepat di *mobile* beserta kerangka pikir.
 
-*Catatan bukti & batasan:* Wawancara langsung dengan staf administrasi akademik dan ketua program studi belum terlaksana pada draf ini; catatan terkait keduanya diperlakukan sebagai **asumsi/triangulasi pra-validasi** (bukan temuan wawancara primer). Angka latensi atau beban puncak pada bab berikutnya merupakan **target desain/asumsi uji**, bukan hasil pengukuran aktual.
-
 ### 1.2 Tujuan desain dan jenis proyek (Design Purpose)
 
 | Aspek | Isian |
