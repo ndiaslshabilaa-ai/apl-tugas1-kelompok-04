@@ -9,7 +9,7 @@ Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) m
 *Gambar 4.1 Diagram Konteks Layanan Tugas Akhir (Assignment & Assessment)* • `CON-01`, `UC-01..04`, `QA-01`, `QA-05` • Menunjukkan batas subsistem, aktor manusia (mahasiswa, pembimbing, penguji, ketua prodi, staf akademik, admin TI), serta sistem eksternal (*SIMProdi / Tesis App*, *Object Storage*, *Notification Gateway*)[cite: 1, 2]. *(Sumber: `diagrams/src/04-1-1-context-diagram.puml`.)*
 
 #### 4.1.2 Gambar arsitektur perangkat lunak
-![Blueprint Arsitektur Perangkat Lunak Final](../diagrams/exports/04-1-2-architecture-blueprint.png)
+![Arsitektur Perangkat Lunak](../diagram-projek-final/Arsitektur%20Perangkat%20Lunak.drawio.png)
 
 *Gambar 4.2 Blueprint Arsitektur Perangkat Lunak Final* • `QA-01..06`, `CON-01..04`, `CRN-01..04` • Memperlihatkan struktur menyeluruh dari *Client Layer*, *API Gateway*, *Security & Idempotency Guard*, *Modular Monolith Core*, *Adapter Layer*, *Queue/Worker*, *Object Storage*, dan *Database/Audit Log*[cite: 1, 2]. *(Sumber: `diagrams/src/04-1-2-architecture-blueprint.puml`.)*
 
@@ -26,12 +26,12 @@ Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) m
 ### 4.1 Representasi diagram
 
 #### 4.1.4 Use case diagram
-![Use Case Diagram Subsistem Assignment & Assessment](../diagrams/exports/04-1-4-use-case.png)
+![Diagram Use Case](../diagram-projek-final/diagram%20use%20case.drawio.png)
 
 *Gambar 4.4 Use Case Diagram (UML 2.5.1)* • `UC-01..04` • Seluruh aktor eksternal (manusia dan *SIMProdi*) digambarkan sebagai *stick figure* di luar *boundary* dengan relasi *include/extend* yang sesuai. *(Sumber: `diagrams/src/04-1-4-use-case.puml`.)*
 
 #### 4.1.5 Class diagram
-![Class Diagram Domain Assignment & Assessment](../diagrams/exports/04-1-5-class-diagram.png)
+![Diagram Class](../diagram-projek-final/diagram%20class.drawio.png)
 
 *Gambar 4.5 Class Diagram Domain (UML 2.5.1)* • `UC-01..04`, `QA-01`, `QA-04`, `QA-05` • Memuat kompartemen atribut/operasi, visibilitas, tipe, kardinalitas, komposisi, dan relasi entitas inti[cite: 1, 2]. *(Sumber: `diagrams/src/04-1-5-class-diagram.puml`.)*
 
