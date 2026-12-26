@@ -1,5 +1,4 @@
-# BAB I
-## Pendahuluan
+# BAB I Pendahuluan
 
 ### 1.1 Latar belakang dan masalah utama
 Layanan Tugas Akhir merupakan bagian dari subsistem *Assignment & Assessment* pada ekosistem *Smart Campus* Universitas Muslim Indonesia (UMI). Layanan ini mendukung siklus akademik mahasiswa tingkat akhir mulai dari pengajuan judul proposal, penetapan pembimbing, pencatatan bimbingan (*logbook*), pengelolaan berkas, penjadwalan seminar/sidang, hingga pencatatan serta verifikasi nilai. Pengguna utamanya meliputi mahasiswa tingkat akhir, dosen pembimbing, dosen penguji, ketua program studi, staf administrasi akademik, dan tim pengelola TI kampus.
