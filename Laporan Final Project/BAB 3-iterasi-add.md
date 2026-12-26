@@ -42,8 +42,6 @@
 
 ---
 
-### 3.2 Catatan iterasi 1 (lanjutan)
-
 #### Langkah 5. Instans elemen, tanggung jawab dan antarmuka
 
 | Elemen | Tanggung jawab | Antarmuka / kontrak |
@@ -55,7 +53,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Sketsa Iterasi 1 - Struktur Dasar Modular Monolith & Async Upload](../diagrams/exports/03a-iterasi-1.png)
+![Diagram Struktur Dasar Modular Monolith & Async Upload](../diagram-projek-final/diagram%20Struktur%20Dasar%20Modular%20Monolith%20&Async%20Upload.drawio.png)
 
 *Gambar 3.1 Sketsa Arsitektur Iterasi 1* • `QA-03`, `CON-01`, `CON-03`, `CRN-01` • Memperlihatkan pemisahan beban unggah via *presigned URL* ke *object storage*, antrean asinkron, dan *adapter* ke *SIMProdi*.
 
