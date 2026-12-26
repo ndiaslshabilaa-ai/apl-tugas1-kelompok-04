@@ -40,8 +40,6 @@
 
 *Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Kombinasi *Modular Monolith*, *Adapter Layer*, dan *presigned URL* + antrean memenuhi batasan `CON-01` dan `CON-03` sekaligus memberi fondasi kuat bagi `QA-03` tanpa menambah beban operasional berlebih. Diasumsikan penyedia *storage* mendukung URL bertanda tangan (*presigned URL*) dan *queue* terkelola sederhana.
 
----
-
 #### Langkah 5. Instans elemen, tanggung jawab dan antarmuka
 
 | Elemen | Tanggung jawab | Antarmuka / kontrak |
@@ -53,7 +51,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Diagram Struktur Dasar Modular Monolith & Async Upload](../diagram-projek-final/diagram%20Struktur%20Dasar%20Modular%20Monolith%20&Async%20Upload.drawio.png)
+![Diagram Struktur Dasar Modular Monolith & Async Upload](../diagram-projek-final/diagram%20Struktur%20Dasar%20*Modular%20Monolith*%20&%20*Async%20Upload*.png
 
 *Gambar 3.1 Sketsa Arsitektur Iterasi 1* • `QA-03`, `CON-01`, `CON-03`, `CRN-01` • Memperlihatkan pemisahan beban unggah via *presigned URL* ke *object storage*, antrean asinkron, dan *adapter* ke *SIMProdi*.
 
@@ -103,10 +101,6 @@
 
 *Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Repositori berversi internal menutup celah fragmentasi dokumen sekaligus mempermudah audit pada Iterasi 3 (`QA-05`). *Sanitized rich-text* menjaga keutuhan pesan penguji tanpa membuka risiko keamanan skrip.
 
----
-
-### 3.2 Catatan iterasi 2 (lanjutan)
-
 #### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
 
 | Elemen | Tanggung jawab | Antarmuka / kontrak |
@@ -118,7 +112,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Sketsa Iterasi 2 - Repositori Berversi, Logbook & Rich-Text](../diagrams/exports/03b-iterasi-2.png)
+![Diagram Repositori Berversi, Logbook & Rich-Text](../diagram-projek-final/diagram%20Repositori%20Berversi,%20*Logbook*%20&%20*Rich-Text*.png)
 
 *Gambar 3.2 Sketsa Arsitektur Iterasi 2* • `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` • Memperlihatkan penyatuan repositori dokumen, *logbook*, *rich-text sanitizer*, dan katalog template dalam *modular monolith*. *(Sumber diagram: `diagrams/src/03b-iterasi-2.puml`.)*
 
@@ -167,10 +161,6 @@
 
 *Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Kombinasi sinkronisasi draf hibrida dan input numerik berkonfirmasi meningkatkan keandalan pengguna sekaligus selaras dengan `QA-05` dan `CRN-03`. Penambahan *idempotency key* membutuhkan sedikit kapasitas tabel metadata, tetapi mencegah duplikasi nilai/SK yang fatal.
 
----
-
-### 3.2 Catatan iterasi 3 (lanjutan)
-
 #### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
 
 | Elemen | Tanggung jawab | Antarmuka / kontrak |
@@ -182,7 +172,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Sketsa Iterasi 3 - Auto-Save, Pre-Submit Gate & Audit Log](../diagrams/exports/03c-iterasi-3.png)
+![Diagram Auto-Save, Pre-Submit Gate & Audit Log](../diagram-projek-final/*diagram%20Auto-Save*,%20*Pre-Submit%20Gate*%20&%20*Audit%20Log*.png)
 
 *Gambar 3.3 Sketsa Arsitektur Iterasi 3* • `UC-04`, `QA-02`, `QA-05`, `CRN-03` • Memperlihatkan mekanisme *auto-save* hibrida, *pre-submit confirmation*, *RBAC Guard*, dan *append-only audit log*.
 
@@ -229,10 +219,6 @@
 
 *Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Deteksi konflik otomatis menurunkan beban revisi jadwal, sedangkan parameter berbasis basis data menjaga sistem tetap adaptif ketika hasil wawancara susulan Ketua Prodi dan Staf Akademik tersedia (`CON-04`).
 
----
-
-### 3.2 Catatan iterasi 4
-
 #### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
 
 | Elemen | Tanggung jawab | Antarmuka / kontrak |
@@ -243,7 +229,7 @@
 
 #### Langkah 6. Sketsa view dan keputusan desain
 
-![Sketsa Iterasi 4 - Penjadwalan, Change Request & Rule Engine](../diagrams/exports/03d-iterasi-4.png)
+![Diagram Penjadwalan, Change Request & Rule Engine](../diagram-projek-final/diagram%20Penjadwalan,%20*Change%20Request*%20&%20*Rule%20Engine*.png)
 
 *Gambar 3.4 Sketsa Arsitektur Iterasi 4* • `UC-03`, `QA-04`, `QA-06`, `CON-04` • Memperlihatkan deteksi bentrok jadwal, *workflow* pergantian penguji dengan perlindungan SK lama, serta *rule engine* terisolasi.
 
