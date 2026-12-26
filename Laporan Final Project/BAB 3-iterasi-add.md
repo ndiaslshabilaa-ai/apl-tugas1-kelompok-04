@@ -1,121 +1,264 @@
-# BAB III. ITERASI ADD 3.0
+# BAB III Peta dan catatan iterasi
 
-> **Acuan:** Langkah 2–7 *Attribute-Driven Design* (ADD) 3.0 — Perancangan ulang arsitektur *brownfield* subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) secara bertahap berdasarkan *driver* prioritas pada BAB II.
+### 3.1 Peta iterasi
+
+| Iterasi | Tujuan | Driver | Elemen | Materi / keluaran |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | Menetapkan struktur sistem *brownfield* secara keseluruhan dan ketahanan beban puncak pendaftaran/unggah berkas. | `QA-03`, `CON-01`, `CON-03`, `CRN-01` | *API Gateway*, *Modular Monolith Core*, *SIMProdi Adapter*, *Async Queue & Object Storage* | Gaya arsitektur utama, batas integrasi sistem, sketsa Iterasi 1, `ADR-001` |
+| **2** | Memusatkan repositori draf/revisi, Berita Acara (BA), *logbook* digital, dan konsistensi format komentar lintas peran. | `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` | *Document & Revision Module*, *Logbook Service*, *Rich Text Sanitizer*, *Mobile Approval API*, *Template Catalog* | Kontrak metadata berkas & *rich text*, sketsa Iterasi 2, `ADR-002` |
+| **3** | Menjamin keandalan input (*auto-save*), kontrol nilai presisi, *pre-submit approval*, RBAC, dan *immutable audit log*. | `UC-04`, `QA-02`, `QA-05`, `CRN-03` | *Draft Auto-Save*, *Assessment & Grading Module*, *Pre-Submit Gate*, *RBAC Policy Guard*, *Immutable Audit Log* | Skema *state* nilai, *idempotency key*, matriks RBAC, sketsa Iterasi 3, `ADR-003` |
+| **4** | Menangani konflik jadwal, alur pergantian penguji/SK, serta isolasi aturan akademik antar-semester. | `UC-03`, `QA-04`, `QA-06`, `CON-04` | *Scheduling & Conflict Detector*, *Change Request Workflow*, *Configurable Rule Engine* | Kontrak deteksi bentrok jadwal, aturan bidang ilmu/kuota, sketsa Iterasi 4, status akhir *driver* |
 
 ---
 
-## 3.1 Peta Iterasi
+### 3.2 Catatan iterasi 1
+**Tanggal:** 2026-12-23   |   **Rujukan hasil iterasi sebelumnya:** *Baseline* driver pada BAB II (Langkah 1 ADD)
 
-Perancangan dibagi ke dalam **4 iterasi** agar keputusan besar pada tingkat struktur keseluruhan diputuskan lebih dulu sebelum menyempurnakan integrasi dokumen, keandalan antarmuka/penilaian, serta penjadwalan dan keamanan operasional[cite: 1].
+#### Langkah 2. Tujuan iterasi dan driver terpilih
 
-| Iterasi | Tujuan Utama Iterasi | *Driver* Target | Elemen Arsitektur Utama | Keluaran / Artefak |
+| Aspek | Isian |
+| :--- | :--- |
+| **Tujuan iterasi** | Menetapkan gaya arsitektur dasar *brownfield* yang terintegrasi aman dengan *SIMProdi* / *tesis app*, proporsional terhadap kapasitas operasional TI kampus, serta mampu menahan lonjakan unggah berkas dan pendaftaran. |
+| **ID driver dan alasan pemilihan** | `QA-03` (H,H — risiko *bottleneck* puncak unggah/pendaftaran), `CON-01` (kompatibilitas *brownfield* dengan *SIMProdi*), `CON-03` (anggaran/kapasitas TI terbatas), dan `CRN-01` (*observability* transaksi/antrean). |
+
+#### Langkah 3. Elemen yang disempurnakan
+
+| Elemen | Kondisi awal / alasan dipilih |
+| :--- | :--- |
+| Keseluruhan Subsistem *Assignment & Assessment* | Layanan eksisting memiliki fragmentasi antara web *tesis app* dan kanal luar; struktur dasar perlu ditentukan lebih dulu sebelum merinci modul internal. |
+| *SIMProdi Adapter* (*Anti-Corruption Layer*) | Diperlukan untuk menjaga kompatibilitas data SK, status mahasiswa, dan dosen tanpa melakukan *big-bang rewrite* (`CON-01`). |
+| *API Gateway*, *Queue* & *Object Storage* | Diperlukan untuk memisahkan penerimaan metadata pendaftaran dari pemrosesan berkas berat (`QA-03`). |
+
+#### Langkah 4. Konsep desain dan alternatif
+
+| Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
 | :--- | :--- | :--- | :--- | :--- |
-| **Iterasi 1** | Menetapkan struktur sistem *brownfield* secara keseluruhan dan ketahanan beban puncak unggah/pendaftaran. | `QA-03`, `CON-01`, `CON-03`, `CRN-01` | *API Gateway*, *Modular Monolith Core*, *Adaptor SIMProdi*, *Async Queue & Object Storage* | Gaya arsitektur utama, kontrak batas sistem, `ADR-001` |
-| **Iterasi 2** | Memusatkan repositori draf/revisi, BA, *logbook* digital, dan konsistensi format komentar lintas peran. | `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` | *Document & Revision Service*, *Logbook Module*, *Rich Text Sanitizer*, *Template Catalog* | Kontrak metadata berkas & *rich text*, alur *mobile approval*, `ADR-002` |
-| **Iterasi 3** | Menjamin keandalan input (*auto-save*), kontrol nilai presisi, *pre-submit approval*, dan *audit log*. | `UC-04`, `QA-02`, `QA-05`, `CRN-03` | *Assessment & Grading Module*, *Pre-Submit Gate*, *RBAC Guard*, *Immutable Audit Log* | Skema *state* nilai, *idempotency key*, matriks RBAC, `ADR-003` |
-| **Iterasi 4** | Menangani konflik jadwal, pergantian penguji/SK, serta isolasi aturan akademik antar-semester. | `UC-03`, `QA-04`, `QA-06`, `CON-04` | *Scheduling & Conflict Engine*, *Workflow Change Request*, *Validation Rule Engine* | Kontrak deteksi bentrok jadwal, aturan bidang ilmu/kuota, status akhir *driver* |
+| `CON-01`, `CON-03` | **A.** *Microservices* penuh (tiap modul *deploy* terpisah) | Skala fleksibel per layanan; isolasi kegagalan tinggi. | Kompleksitas DevOps dan *overhead* jaringan tinggi; melampaui kapasitas TI kampus. | Tidak dipilih |
+| `CON-01`, `CON-03` | **B.** *Modular Monolith* + *Anti-Corruption Layer* (`SIMProdi Adapter`) | Batas modul tegas dalam satu unit *deploy*; transaksi DB sederhana; migrasi *brownfield* aman. | Skalabilitas horizontal per aplikasi, bukan per modul kecil. | **Dipilih** |
+| `QA-03` | **A.** Unggah & validasi berkas sinkron melalui *application server* | Implementasi sederhana tanpa layanan antrean tambahan. | Rawan *timeout* dan memblokir *thread* server saat unggah serentak. | Tidak dipilih |
+| `QA-03` | **B.** *Direct upload* ke *Object Storage* (*presigned URL*) + *Async Queue/Worker* | Beban server inti turun drastis; mendukung *retry* aman dan pelacakan status (`CRN-01`). | Perlu mekanisme status asinkron dan pemantauan antrean. | **Dipilih** |
+
+*Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Kombinasi *Modular Monolith*, *Adapter Layer*, dan *presigned URL* + antrean memenuhi batasan `CON-01` dan `CON-03` sekaligus memberi fondasi kuat bagi `QA-03` tanpa menambah beban operasional berlebih. Diasumsikan penyedia *storage* mendukung URL bertanda tangan (*presigned URL*) dan *queue* terkelola sederhana.
 
 ---
 
-## 3.2 Catatan Setiap Iterasi
+### 3.2 Catatan iterasi 1 (lanjutan)
 
-### Iterasi 1 — Struktur Keseluruhan *Brownfield* & Ketahanan Beban Puncak
+#### Langkah 5. Instans elemen, tanggung jawab dan antarmuka
 
-* **Langkah 2 (Tujuan & *Driver*):** Menetapkan gaya arsitektur utama yang kompatibel dengan sistem *SIMProdi* / *tesis app* yang sedang berjalan (`CON-01`), proporsional terhadap anggaran/kapasitas TI kampus (`CON-03`), serta mampu menyerap lonjakan pendaftaran dan unggah dokumen secara asinkron (`QA-03`, `CRN-01`).
-* **Langkah 3 (Elemen yang Dipilih):** Keseluruhan subsistem *Assignment & Assessment*, batas integrasi ke *SIMProdi*, jalur *API Gateway*, pemrosesan antrean (*message queue/worker*), dan penyimpanan objek (*object storage*).
-* **Langkah 4 (Perbandingan Konsep — Minimal 2 Alternatif per *Driver*):**
-
-| *Driver* | Alternatif Konsep | Kelebihan (+) | Kekurangan (−) | Pilihan & Rasional |
-| :--- | :--- | :--- | :--- | :--- |
-| **`CON-01`, `CON-03` (Gaya Arsitektur)** | **A.** *Microservices* penuh (tiap modul *deploy* terpisah) | Skala sangat fleksibel per layanan; isolasi kegagalan tinggi. | Kompleksitas operasi tinggi, *overhead* jaringan/DevOps besar, melebihi kapasitas TI kampus (`CON-03`). | **Dipilih: B (*Modular Monolith* + *Adapter Layer*)**. Seimbang untuk skala *brownfield* prodi/fakultas, mudah dipelihara tim kecil, dan tetap membuka jalur pemisahan layanan di masa depan. |
-| | **B.** *Modular Monolith* + *Anti-Corruption Layer (Adapter)* ke *SIMProdi* | Batas modul tegas dalam satu unit *deploy*; transaksi DB lokal sederhana; migrasi bertahap aman. | Skalabilitas horizontal masih per aplikasi (bukan per modul kecil). | |
-| **`QA-03` (Unggah & Pendaftaran Puncak)** | **A.** Unggah & pemrosesan sinkron langsung melalui *app server* | Alur kode sederhana, tidak perlu *broker*/antrean tambahan. | Rawan *timeout* dan memblokir *thread* server saat mahasiswa serentak mengunggah PDF/Word. | **Dipilih: B (*Presigned URL Object Storage* + *Async Queue*)**. Memisahkan beban unggah berkas berat dari server aplikasi sehingga latensi metadata tetap rendah (target p95 ≤ 2 detik). |
-| | **B.** *Direct upload* ke *Object Storage* (*presigned URL*) + *Async Queue/Worker* untuk validasi & notifikasi | Mengurangi beban server inti; mendukung *retry* aman dan status proses yang jelas (`CRN-01`). | Perlu mekanisme status asinkron dan pemantauan antrean. | |
-
-* **Langkah 5 (Instansiasi Elemen & Kontrak):**
-  * `API Gateway`: *Routing*, TLS, *rate limiting*, injeksi *correlation ID* (`CRN-01`).
-  * `Core Backend (Modular Monolith)`: Mengatur domain Pengajuan, Bimbingan, Dokumen, Penilaian, Penjadwalan, dan Aturan Akademik.
-  * `SIMProdi Adapter`: *REST/JSON wrapper* untuk sinkronisasi SK, status mahasiswa, dan data dosen eksisting.
-  * `Object Storage & Queue Worker`: Menyimpan draf/BA/SK via *presigned URL* dan memproses validasi ukuran/format serta notifikasi secara asinkron.
-* **Langkah 6 (Sketsa *Views* & Keputusan):** Dicatat pada **`ADR-001`** (*Pemilihan Modular Monolith dengan Anti-Corruption Layer dan Pemrosesan Unggah Asinkron*) serta divisualisasikan pada **BAB IV** (*Context Diagram*, *Component Diagram*, dan *Deployment View*).
-* **Langkah 7 (Tinjauan):**
-  * *Status driver:* `QA-03`, `CON-01`, `CON-03`, `CRN-01` → **Sebagian Ditangani** (arsitektur siap; angka latensi p95 ≤ 2 detik tetap berupa **target desain** yang memerlukan uji beban prototipe).
-  * *Tindak lanjut:* Lanjut ke Iterasi 2 untuk menyatukan repositori draf, revisi, *logbook*, dan format komentar.
-
----
-
-### Iterasi 2 — Repositori Terpusat, *Logbook* Digital & Konsistensi Format Komentar
-
-* **Langkah 2 (Tujuan & *Driver*):** Menghilangkan fragmentasi dokumen/revisi di luar sistem (WhatsApp/BA terpisah) dengan membangun repositori terpusat (`UC-02`, `QA-01`), mendukung persetujuan *mobile* untuk pengajuan pembimbing (`UC-01`), serta menjamin konsistensi format komentar dan katalog template (`CRN-02`, `CRN-04`).
-* **Langkah 3 (Elemen yang Dipilih):** `Document & Revision Module`, `Logbook Service`, `Comment/Rich-Text Formatter`, `Mobile Approval Endpoint`, dan `Template Catalog`.
-* **Langkah 4 (Perbandingan Konsep):**
-
-| *Driver* | Alternatif Konsep | Kelebihan (+) | Kekurangan (−) | Pilihan & Rasional |
-| :--- | :--- | :--- | :--- | :--- |
-| **`QA-01`, `UC-02` (Akses Dokumen & Revisi)** | **A.** Tautan eksternal (*Google Drive*/WhatsApp) ditempel pada formulir | Cepat dibangun tanpa biaya *storage* tambahan. | Tidak terpusat, rawan izin akses rusak, riwayat versi sulit dilacak (*audit* lemah). | **Dipilih: B (*Internal Versioned Document Repository*)**. Memastikan 100% berkas sidang/BA terintegrasi, terkendali RBAC, dan memiliki riwayat revisi per versi. |
-| | **B.** Repositori internal berversi (*versioned metadata* di DB + berkas di *Object Storage*) | Terpusat, akses terkontrol RBAC, riwayat revisi jelas untuk pembimbing dan penguji. | Membutuhkan pengelolaan *storage* dan batas ukuran berkas (`PDF` diutamakan). | |
-| **`QA-01`, `CRN-02` (Format Komentar Revisi)** | **A.** *Plain text* mentah tanpa normalisasi *newline*/HTML | Penyimpanan sangat sederhana. | Berisiko menghilangkan *enter*/baris baru dan struktur poin di sisi mahasiswa (sesuai keluhan `R-PENG-01`). | **Dipilih: B (Markdown / *Sanitized HTML*)**. Menjaga *line-break*, paragraf, dan poin revisi tetap identik lintas klien web dan *mobile* sekaligus aman dari XSS. |
-| | **B.** Skema *structured text* (Markdown atau *sanitized HTML*) dengan *renderer* seragam | Menjaga *line-break*, poin, dan paragraf secara konsisten di web/*mobile* tanpa celah skrip. | Memerlukan pustaka *sanitizer* pada *backend* dan *frontend*. | |
-
-* **Langkah 5 (Instansiasi Elemen & Kontrak):**
-  * `Document & Revision Module`: Operasi `requestUploadUrl()`, `confirmUpload(versionTag)`, `getAuthorizedDownloadUrl(docId)`.
-  * `Logbook Service`: Operasi `addEntry()`, `approveLogbook(entryId, note)` untuk menggantikan paraf manual.
-  * `Mobile Approval View/API`: Menyediakan ringkasan judul, kerangka pikir (*read-only preview*), serta tombol aksi cepat `TERIMA` / `TOLAK` (`R-PEMB-01`).
-  * `Template Catalog`: Menyimpan satu daftar resmi template FIKOM/prodi dan kode pengajuan (`R-MHS-02`, `CRN-04`).
-* **Langkah 6 (Sketsa *Views* & Keputusan):** Dicatat pada **`ADR-002`** (*Repositori Dokumen Berversi Internal dan Standarisasi Komentar Sanitized Rich-Text*).
-* **Langkah 7 (Tinjauan):**
-  * *Status driver:* `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` → **Sebagian Ditangani** (menunggu integrasi RBAC dan *audit log* pada Iterasi 3).
-  * *Risiko tersisa:* Ketergantungan ukuran berkas pada koneksi mahasiswa (`R-MHS-01`); dimitigasi dengan validasi ukuran maksimum dan anjuran format PDF di UI.
-
----
-
-### Iterasi 3 — Keandalan Input (*Auto-Save*), Kontrol Nilai Presisi & *Audit Trail*
-
-* **Langkah 2 (Tujuan & *Driver*):** Mencegah kehilangan isian formulir saat jaringan terputus (*auto-save*), mengganti kontrol nilai sensitif dengan input presisi disertai konfirmasi *pre-submit* (`UC-04`, `QA-02`), mencegah duplikasi transaksi (`CRN-03`), serta mengunci otorisasi dan jejak perubahan nilai/SK (`QA-05`).
-* **Langkah 3 (Elemen yang Dipilih):** `Draft Auto-Save Client/API`, `Assessment & Grading Module`, `Pre-Submit Approval Gate`, `RBAC Policy Guard`, dan `Immutable Audit Log`.
-* **Langkah 4 (Perbandingan Konsep):**
-
-| *Driver* | Alternatif Konsep | Kelebihan (+) | Kekurangan (−) | Pilihan & Rasional |
-| :--- | :--- | :--- | :--- | :--- |
-| **`QA-02` (*Auto-Save* Draf & Input)** | **A.** Hanya *localStorage* di peramban pengguna | Tidak membebani *server*/API. | Data hilang bila pengguna ganti perangkat atau *clear cache*. | **Dipilih: B (Hibrida: *Local* + *Server Sync*)**. Memastikan draf aman walau jaringan putus sementara maupun saat berpindah perangkat (target ≤ 30 detik). |
-| | **B.** Hibrida: *local draft cache* + *periodic server sync* setiap ≤ 30 detik (*debounce*) | Tahan *timeout*/jaringan fluktuatif sekaligus tersinkron antar-perangkat. | Memerlukan manajemen versi draf dan *idempotency key* (`CRN-03`). | |
-| **`QA-02`, `UC-04` (Kontrol Nilai & Konfirmasi)** | **A.** *Range slider* dengan penyimpanan langsung saat berubah | Interaksi cepat di layar sentuh. | Terlalu sensitif dan rawan bergeser tanpa disadari (`R-PENG-01`). | **Dipilih: B (*Numeric Input* + *Pre-Submit Modal*)**. Menjamin presisi skor, mencegah klik ganda dengan *idempotency key*, dan memenuhi kebutuhan *approval* sebelum *submit*. |
-| | **B.** *Numeric input* bervalidasi (0–100) + layar konfirmasi ringkasan (*pre-submit approval*) sebelum *lock* | Presisi tinggi, mencegah *submit* tidak sengaja, dan jelas bagi penguji. | Menambah satu klik konfirmasi sebelum nilai terkunci. | |
-
-* **Langkah 5 (Instansiasi Elemen & Kontrak):**
-  * `Assessment & Grading Module`: Operasi `saveDraftScore()`, `previewSubmission()`, `commitScore(idempotencyKey)`.
-  * `RBAC Policy Guard`: Memvalidasi peran (`MAHASISWA`, `PEMBIMBING`, `PENGUJI`, `KAPRODI`, `STAF`, `ADMIN`) terhadap kepemilikan berkas/nilai (`HTTP 401/403`).
-  * `Immutable Audit Log`: Menyimpan *event* `actorId`, `role`, `entityType`, `oldValue`, `newValue`, `timestamp`, `reason`, tanpa mengizinkan operasi `UPDATE/DELETE`.
-* **Langkah 6 (Sketsa *Views* & Keputusan):** Dicatat pada **`ADR-003`** (*Kontrol Penilaian Presisi dengan Pre-Submit Approval, Idempotency Key, dan Immutable Audit Log*) dan dirinci pada *Sequence* & *State Machine Diagram* di BAB IV.
-* **Langkah 7 (Tinjauan):**
-  * *Status driver:* `UC-04`, `QA-02`, `QA-05`, `CRN-03` → **Selesai Dirancang** (perlu verifikasi *edge case* pada evaluasi ATAM/SAAM BAB V).
-
----
-
-### Iterasi 4 — Konflik Jadwal, Pergantian Penguji/SK & Isolasi Aturan Akademik
-
-* **Langkah 2 (Tujuan & *Driver*):** Mengurangi bentrokan jadwal mengajar–menguji dan merapikan alur pergantian penguji/SK di dalam sistem (`UC-03`, `QA-04`), sekaligus mengisolasi perubahan aturan bidang ilmu, kuota, kode pengajuan, dan template antar-semester (`QA-06`, `CON-04`).
-* **Langkah 3 (Elemen yang Dipilih):** `Scheduling & Conflict Detector`, `Change Request Workflow`, dan `Configurable Rule Engine`.
-* **Langkah 4 (Perbandingan Konsep):**
-
-| *Driver* | Alternatif Konsep | Kelebihan (+) | Kekurangan (−) | Pilihan & Rasional |
-| :--- | :--- | :--- | :--- | :--- |
-| **`QA-04`, `UC-03` (Konflik Jadwal & Pergantian)** | **A.** Validasi manual oleh staf setelah jadwal diumumkan | Tidak membutuhkan integrasi jadwal mengajar. | Bentrokan tetap sering terjadi (`R-PENG-01`) dan pergantian penguji lambat. | **Dipilih: B (*Automated Conflict Check* + *Workflow*).** Mengurangi bentrokan sejak pembuatan jadwal dan menjaga jejak audit saat pergantian penguji/SK. |
-| | **B.** Deteksi konflik otomatis (*time-slot check* terhadap beban mengajar/menguji) + alur *Change Request* berstatus | Mencegah bentrok sebelum terbit dan mencatat riwayat pergantian secara transparan. | Memerlukan data slot jadwal dosen yang sinkron dari *SIMProdi*. | |
-| **`QA-06` (Aturan Bidang Ilmu, Kuota & Kode)** | **A.** Aturan di-*hardcode* pada *source code* layanan | Eksekusi sangat cepat, tidak perlu tabel aturan. | Setiap perubahan kuota/template/kode memaksa rilis kode ulang dan rawan *downtime*. | **Dipilih: B (*Database-driven Rule & Catalog*).** Memungkinkan penyesuaian cepat saat aturan prodi diperbarui atau saat hasil wawancara susulan `STK-02`/`STK-03` masuk (`CON-04`). |
-| | **B.** Parameter konfigurasi berbasis basis data (*Rule & Template Catalog*) yang dikelola *Admin/Prodi* | Fleksibel antar-semester (target ≤ 1 hari kerja) tanpa mengubah kode inti. | Perlu antarmuka admin dan validasi skema konfigurasi. | |
-
-* **Langkah 5 (Instansiasi Elemen & Kontrak):**
-  * `Scheduling & Conflict Detector`: Operasi `checkConflicts(dosenIds, timeSlot, roomId)` sebelum jadwal disimpan.
-  * `Change Request Workflow`: Status `DIAJUKAN` → `MENUNGGU_PRODI` → `DISETUJUI` / `DITOLAK` (SK lama tetap aktif hingga status `DISETUJUI`).
-  * `Configurable Rule Engine`: Menyimpan parameter `maxKuotaPembimbing`, `mappingBidangIlmu`, dan `formatKodePengajuan`.
-* **Langkah 6 (Sketsa *Views* & Keputusan):** Keputusan diintegrasikan pada *Activity Diagram*, *State Machine*, dan *Component View* di BAB IV.
-* **Langkah 7 (Tinjauan & Status Akhir *Driver*):**
-  * `QA-04`, `QA-06`, `UC-03`, `CON-04` → **Selesai Dirancang** (keterbatasan data jadwal mengajar riil dan belum terwawancarainya `STK-02`/`STK-03` dicatat sebagai risiko terbuka untuk diverifikasi pada evaluasi BAB V).
-
-| Ringkasan *Driver* | Iterasi Penangan | Status Akhir Desain |
+| Elemen | Tanggung jawab | Antarmuka / kontrak |
 | :--- | :--- | :--- |
-| `QA-03`, `CON-01`, `CON-03`, `CRN-01` | Iterasi 1 | Selesai dirancang (target p95 perlu uji beban) |
-| `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` | Iterasi 2 | Selesai dirancang |
-| `UC-04`, `QA-02`, `QA-05`, `CRN-03` | Iterasi 3 | Selesai dirancang |
-| `UC-03`, `QA-04`, `QA-06`, `CON-04` | Iterasi 4 | Selesai dirancang (menunggu validasi jadwal/staf/prodi) |
+| `API Gateway` | *Routing*, terminasi TLS, *rate limiting*, dan injeksi *correlation ID* (`CRN-01`). | `HTTPS/REST` publik menuju modul inti; header `X-Correlation-Id`. |
+| `Core Backend (Modular Monolith)` | Mengoordinasikan domain Pengajuan, Bimbingan, Dokumen, Penilaian, Penjadwalan, dan Aturan Akademik. | *Internal service interfaces* antar-modul dalam satu *process boundary*. |
+| `SIMProdi Adapter` | Membungkus integrasi SK, status mahasiswa, dan data dosen dari sistem eksisting. | `REST/JSON` internal (`syncMahasiswa()`, `syncDosen()`, `pushStatusSK()`). |
+| `Object Storage & Queue Worker` | Menyimpan draf/BA/SK dan memproses validasi ukuran/format serta notifikasi secara asinkron. | `requestUploadUrl()`, `publishJob(payload)`, `updateJobStatus()`. |
+
+#### Langkah 6. Sketsa view dan keputusan desain
+
+![Sketsa Iterasi 1 - Struktur Dasar Modular Monolith & Async Upload](../diagrams/exports/03a-iterasi-1.png)
+
+*Gambar 3.1 Sketsa Arsitektur Iterasi 1* • `QA-03`, `CON-01`, `CON-03`, `CRN-01` • Memperlihatkan pemisahan beban unggah via *presigned URL* ke *object storage*, antrean asinkron, dan *adapter* ke *SIMProdi*.
+
+| Keputusan / lokasi | Driver | Rasional / asumsi | ID ADR |
+| :--- | :--- | :--- | :--- |
+| *Modular Monolith* + *Anti-Corruption Layer* pada *Core Backend* | `CON-01`, `CON-03` | Migrasi *brownfield* realistis untuk tim TI kampus; transaksi lokal tetap sederhana. | `ADR-001` |
+| *Presigned URL Object Storage* + *Async Queue/Worker* pada jalur unggah | `QA-03`, `CRN-01` | Menjaga target respons metadata p95 ≤ 2 detik saat lonjakan pendaftaran (perlu uji beban). | `ADR-001` |
+
+#### Langkah 7. Analisis dan tinjauan
+
+| Driver | Status | Bukti / alasan | Risiko / tindak lanjut |
+| :--- | :--- | :--- | :--- |
+| `QA-03` | Sebagian | Jalur unggah asinkron sudah terpisah dari *core backend*. | Latensi p95 ≤ 2 detik masih berupa target desain; wajib diuji beban pada prototipe. |
+| `CON-01`, `CON-03` | Selesai dirancang | *Adapter layer* dan *modular monolith* selaras dengan kondisi *brownfield* dan kapasitas TI. | Pastikan skema API *SIMProdi* terdokumentasi saat integrasi aktual. |
+| `CRN-01` | Sebagian | *Correlation ID* ditetapkan di *API Gateway*. | Rinci format *structured logging* dan pemantauan antrean pada BAB IV. |
+
+*Kesimpulan iterasi:* Struktur makro dan jalur unggah telah siap; iterasi berikutnya menyempurnakan repositori dokumen terpusat, *logbook*, *mobile approval*, dan konsistensi format komentar.
+
+---
+
+### 3.2 Catatan iterasi 2
+**Tanggal:** 2026-12-25   |   **Rujukan hasil iterasi sebelumnya:** Hasil Iterasi 1 (`ADR-001`, *Modular Monolith* & *Object Storage*)
+
+#### Langkah 2. Tujuan iterasi dan driver terpilih
+
+| Aspek | Isian |
+| :--- | :--- |
+| **Tujuan iterasi** | Menghilangkan ketergantungan pada WhatsApp/kanal luar untuk draf, revisi, *logbook*, dan Berita Acara (BA), menyediakan *mobile approval* pengajuan pembimbing, serta menjaga konsistensi format komentar dan katalog template. |
+| **ID driver dan alasan pemilihan** | `QA-01` (H,H / H,M — integrasi dokumen & format komentar), `UC-01` (pengajuan & *mobile approval*), `UC-02` (repositori draf, revisi & *logbook*), `CRN-02` (*rich text contract*), dan `CRN-04` (katalog template terpusat). |
+
+#### Langkah 3. Elemen yang disempurnakan
+
+| Elemen | Kondisi awal / alasan dipilih |
+| :--- | :--- |
+| `Document & Revision Module` | Pada sistem berjalan, berkas dan BA masih sering dibagikan lewat *chat* (`R-PENG-01`, `R-PEMB-01`). |
+| `Logbook Service` & `Mobile Approval API` | Dibutuhkan untuk menggantikan paraf manual dan mendukung aksi cepat terima/tolak disertai kerangka pikir (`R-PEMB-01`). |
+| `Comment Formatter` & `Template Catalog` | Mengatasi hilangnya baris baru komentar di sisi mahasiswa (`R-PENG-01`) dan tersebarnya template/kode pengajuan (`R-MHS-02`). |
+
+#### Langkah 4. Konsep desain dan alternatif
+
+| Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
+| :--- | :--- | :--- | :--- | :--- |
+| `QA-01`, `UC-02` | **A.** Tautan eksternal (*Google Drive*/WhatsApp) di formulir | Cepat dibangun tanpa biaya *storage* tambahan. | Tidak terpusat, izin akses rawan rusak, dan riwayat revisi tidak terlacak. | Tidak dipilih |
+| `QA-01`, `UC-02` | **B.** Repositori internal berversi (*metadata* di DB + berkas di *Object Storage*) | Terpusat, terkendali RBAC, riwayat versi jelas untuk pembimbing dan penguji. | Membutuhkan kuota *storage* dan pembatasan ukuran berkas (anjuran PDF). | **Dipilih** |
+| `QA-01`, `CRN-02` | **A.** *Plain text* mentah tanpa normalisasi *newline*/markup | Penyimpanan teks paling sederhana. | Berisiko menghilangkan *enter*/paragraf dan poin revisi di tampilan mahasiswa. | Tidak dipilih |
+| `QA-01`, `CRN-02` | **B.** *Structured text* (Markdown / *sanitized HTML*) dengan *renderer* seragam | Menjaga *line-break*, paragraf, dan poin identik di web/*mobile* serta aman dari XSS. | Memerlukan pustaka *sanitizer* di *backend* dan *frontend*. | **Dipilih** |
+
+*Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Repositori berversi internal menutup celah fragmentasi dokumen sekaligus mempermudah audit pada Iterasi 3 (`QA-05`). *Sanitized rich-text* menjaga keutuhan pesan penguji tanpa membuka risiko keamanan skrip.
+
+---
+
+### 3.2 Catatan iterasi 2 (lanjutan)
+
+#### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
+
+| Elemen | Tanggung jawab | Antarmuka / kontrak |
+| :--- | :--- | :--- |
+| `Document & Revision Module` | Mengelola versi draf, revisi, dan Berita Acara terhubung ke ID tugas akhir. | `requestUploadUrl(meta)`, `confirmUpload(versionTag)`, `getAuthorizedDownloadUrl(docId)`. |
+| `Logbook Service` | Mencatat bimbingan digital dan status persetujuan pembimbing. | `addLogbookEntry(payload)`, `approveLogbook(entryId, note)`. |
+| `Comment Formatter` | Sanitasi dan normalisasi teks komentar revisi (Markdown/*sanitized HTML*). | `saveComment(richTextPayload)`, `renderComment(commentId)`. |
+| `Mobile Approval API` & `Template Catalog` | Menyajikan ringkasan judul/kerangka pikir untuk aksi `TERIMA`/`TOLAK` cepat serta daftar tunggal template/kode resmi. | `GET /mobile/proposals/{id}`, `POST /mobile/proposals/{id}/decision`, `GET /templates`. |
+
+#### Langkah 6. Sketsa view dan keputusan desain
+
+![Sketsa Iterasi 2 - Repositori Berversi, Logbook & Rich-Text](../diagrams/exports/03b-iterasi-2.png)
+
+*Gambar 3.2 Sketsa Arsitektur Iterasi 2* • `UC-01`, `UC-02`, `QA-01`, `CRN-02`, `CRN-04` • Memperlihatkan penyatuan repositori dokumen, *logbook*, *rich-text sanitizer*, dan katalog template dalam *modular monolith*. *(Sumber diagram: `diagrams/src/03b-iterasi-2.puml`.)*
+
+| Keputusan / lokasi | Driver | Rasional / asumsi | ID ADR |
+| :--- | :--- | :--- | :--- |
+| Repositori dokumen berversi internal + *sanitized rich-text* untuk komentar | `QA-01`, `UC-02`, `CRN-02` | Menghilangkan ketergantungan *chat* luar dan menjaga *line-break* komentar lintas peran. | `ADR-002` |
+| *Single Source of Truth* untuk template & kode pengajuan | `CRN-04`, `UC-01` | Mengurangi kebingungan mahasiswa mencari template di halaman web terpisah. | `ADR-002` |
+
+#### Langkah 7. Analisis dan tinjauan
+
+| Driver | Status | Bukti / alasan | Risiko / tindak lanjut |
+| :--- | :--- | :--- | :--- |
+| `QA-01`, `CRN-02` | Selesai dirancang | Skema repositori berversi dan *sanitizer* teks sudah didefinisikan. | Uji tampilan *line-break* di perangkat *mobile* dan web pada prototipe. |
+| `UC-01`, `UC-02`, `CRN-04` | Sebagian | Alur utama dan katalog template telah terdefinisi. | Perlu integrasi RBAC dan *audit log* pada Iterasi 3. |
+
+*Kesimpulan iterasi:* Integrasi dokumen dan komentar telah selesai secara struktural; Iterasi 3 fokus pada *auto-save*, kontrol nilai presisi, *pre-submit approval*, RBAC, dan *audit log*.
+
+---
+
+### 3.2 Catatan iterasi 3
+**Tanggal:** 2026-12-25   |   **Rujukan hasil iterasi sebelumnya:** Hasil Iterasi 2 (`ADR-002`, repositori berversi & *logbook*)
+
+#### Langkah 2. Tujuan iterasi dan driver terpilih
+
+| Aspek | Isian |
+| :--- | :--- |
+| **Tujuan iterasi** | Mencegah kehilangan draf saat jaringan fluktuatif (*auto-save*), mengganti kontrol nilai sensitif dengan input presisi + konfirmasi *pre-submit*, mencegah duplikasi transaksi, serta mengunci otorisasi dan jejak audit nilai/SK. |
+| **ID driver dan alasan pemilihan** | `UC-04` (validasi & pencatatan nilai), `QA-02` (H,M / H,L — *auto-save*, kontrol nilai & *pre-submit*), `QA-05` (H,M — RBAC & *immutable audit log*), dan `CRN-03` (*idempotency*). |
+
+#### Langkah 3. Elemen yang disempurnakan
+
+| Elemen | Kondisi awal / alasan dipilih |
+| :--- | :--- |
+| `Draft Auto-Save Client/API` | Menjawab kebutuhan mahasiswa mencegah hilangnya isian formulir akibat *timeout* (`R-MHS-02`). |
+| `Assessment & Grading Module` & `Pre-Submit Gate` | Menjawab keluhan penguji atas *range slider* yang sensitif dan belum adanya konfirmasi sebelum *submit* (`R-PENG-01`). |
+| `RBAC Policy Guard` & `Immutable Audit Log` | Mengamankan akses berkas lintas peran dan menjaga akuntabilitas perubahan nilai/SK. |
+
+#### Langkah 4. Konsep desain dan alternatif
+
+| Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
+| :--- | :--- | :--- | :--- | :--- |
+| `QA-02` (*Auto-Save*) | **A.** Hanya *localStorage* peramban pengguna | Tidak menambah beban *request* ke server. | Data hilang jika pengguna berganti perangkat atau menghapus *cache*. | Tidak dipilih |
+| `QA-02` (*Auto-Save*) | **B.** Hibrida: *local draft cache* + *periodic server sync* (≤ 30 detik) | Tahan *timeout*/putus koneksi sekaligus sinkron antar-perangkat. | Memerlukan manajemen versi draf dan *idempotency key*. | **Dipilih** |
+| `QA-02`, `UC-04` (Kontrol Nilai) | **A.** *Range slider* dengan penyimpanan langsung saat berubah | Interaksi cepat di layar sentuh. | Terlalu sensitif dan rawan bergeser tanpa disadari (`R-PENG-01`). | Tidak dipilih |
+| `QA-02`, `UC-04` (Kontrol Nilai) | **B.** *Numeric input* bervalidasi (0–100) + layar konfirmasi (*pre-submit*) + *idempotency key* | Presisi tinggi, mencegah *submit* tidak sengaja dan klik ganda (`CRN-03`). | Menambah satu langkah konfirmasi sebelum nilai terkunci. | **Dipilih** |
+
+*Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Kombinasi sinkronisasi draf hibrida dan input numerik berkonfirmasi meningkatkan keandalan pengguna sekaligus selaras dengan `QA-05` dan `CRN-03`. Penambahan *idempotency key* membutuhkan sedikit kapasitas tabel metadata, tetapi mencegah duplikasi nilai/SK yang fatal.
+
+---
+
+### 3.2 Catatan iterasi 3 (lanjutan)
+
+#### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
+
+| Elemen | Tanggung jawab | Antarmuka / kontrak |
+| :--- | :--- | :--- |
+| `Draft Auto-Save API` | Menyimpan draf formulir berkala (≤ 30 detik) dan memulihkan saat *reconnect*. | `PUT /drafts/{id}` dengan `draftVersion` & `idempotencyKey`. |
+| `Assessment & Grading Module` | Validasi input numerik 0–100, pratinjau ringkasan, dan penguncian nilai. | `saveDraftScore()`, `previewSubmission()`, `commitScore(idempotencyKey)`. |
+| `RBAC Policy Guard` | Menegakkan hak akses peran (`MAHASISWA`, `PEMBIMBING`, `PENGUJI`, `KAPRODI`, `STAF`, `ADMIN`). | *Middleware* `authorize(role, resourceOwner)` → `HTTP 401/403`. |
+| `Immutable Audit Log` | Mencatat seluruh transaksi nilai/SK secara *append-only*. | `appendEvent(actorId, role, entity, oldVal, newVal, timestamp, reason)`. |
+
+#### Langkah 6. Sketsa view dan keputusan desain
+
+![Sketsa Iterasi 3 - Auto-Save, Pre-Submit Gate & Audit Log](../diagrams/exports/03c-iterasi-3.png)
+
+*Gambar 3.3 Sketsa Arsitektur Iterasi 3* • `UC-04`, `QA-02`, `QA-05`, `CRN-03` • Memperlihatkan mekanisme *auto-save* hibrida, *pre-submit confirmation*, *RBAC Guard*, dan *append-only audit log*.
+
+| Keputusan / lokasi | Driver | Rasional / asumsi | ID ADR |
+| :--- | :--- | :--- | :--- |
+| Kontrol numerik + *pre-submit approval* + *idempotency key* + *immutable audit log* | `QA-02`, `QA-05`, `CRN-03` | Menghilangkan risiko salah geser nilai dan menjamin akuntabilitas perubahan nilai/SK. | `ADR-003` |
+
+#### Langkah 7. Analisis dan tinjauan
+
+| Driver | Status | Bukti / alasan | Risiko / tindak lanjut |
+| :--- | :--- | :--- | :--- |
+| `UC-04`, `QA-02`, `QA-05`, `CRN-03` | Selesai dirancang | Mekanisme *auto-save*, input presisi, konfirmasi, RBAC, dan *audit log* telah terdefinisi. | Pastikan skenario *edge case* (revisi nilai pasca-sidang dengan izin prodi) dicatat pada *State Machine* BAB IV. |
+
+*Kesimpulan iterasi:* Keandalan transaksi dan keamanan nilai sudah tertangani; Iterasi 4 melengkapi penanganan konflik jadwal, pergantian penguji, dan fleksibilitas aturan antar-semester.
+
+---
+
+### 3.2 Catatan iterasi 4
+**Tanggal:** 2026-12-26   |   **Rujukan hasil iterasi sebelumnya:** Hasil Iterasi 3 (`ADR-003`, *RBAC Guard* & *Audit Log*)
+
+#### Langkah 2. Tujuan iterasi dan driver terpilih
+
+| Aspek | Isian |
+| :--- | :--- |
+| **Tujuan iterasi** | Mengurangi bentrokan jadwal mengajar–menguji, memindahkan proses pergantian penguji/SK ke dalam alur kerja terpantau, serta mengisolasi aturan bidang ilmu, kuota, dan kode pengajuan agar mudah diubah antar-semester. |
+| **ID driver dan alasan pemilihan** | `UC-03` (jadwal & pergantian penguji), `QA-04` (M,M — konsistensi *workflow* & konflik jadwal), `QA-06` (M,M — modularitas aturan akademik), dan `CON-04` (fleksibilitas saat validasi susulan `STK-02`/`STK-03` masuk). |
+
+#### Langkah 3. Elemen yang disempurnakan
+
+| Elemen | Kondisi awal / alasan dipilih |
+| :--- | :--- |
+| `Scheduling & Conflict Detector` | Menjawab temuan seringnya jadwal menguji bentrok dengan jadwal mengajar/rapat (`R-PENG-01`). |
+| `Change Request Workflow` | Menggantikan permintaan pergantian penguji/SK yang masih manual lewat *chat*/prodi. |
+| `Configurable Rule Engine` | Memungkinkan penyesuaian kuota, pemetaan bidang ilmu, dan format kode tanpa mengubah kode inti (`R-MHS-02`, `R-PEMB-01`). |
+
+#### Langkah 4. Konsep desain dan alternatif
+
+| Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
+| :--- | :--- | :--- | :--- | :--- |
+| `QA-04`, `UC-03` | **A.** Pengecekan bentrok manual oleh staf setelah jadwal terbit | Tidak perlu integrasi data jadwal mengajar. | Bentrokan tetap berulang dan pergantian penguji memakan waktu. | Tidak dipilih |
+| `QA-04`, `UC-03` | **B.** Deteksi konflik otomatis (*time-slot check*) + alur *Change Request* berstatus | Konflik terdeteksi sebelum jadwal dipublikasikan; riwayat pergantian terekam. | Membutuhkan sinkronisasi slot jadwal dosen dari *SIMProdi*. | **Dipilih** |
+| `QA-06`, `CON-04` | **A.** Aturan kuota, kode, dan bidang ilmu di-*hardcode* pada kode | Eksekusi sangat cepat tanpa tabel konfigurasi. | Perubahan aturan memaksa rilis kode ulang dan rawan *downtime*. | Tidak dipilih |
+| `QA-06`, `CON-04` | **B.** *Database-driven Rule & Parameter Catalog* dikelola *Admin/Prodi* | Fleksibel antar-semester (target ≤ 1 hari kerja) tanpa mengubah kode inti. | Memerlukan validasi skema konfigurasi dan UI admin sederhana. | **Dipilih** |
+
+*Rasional pilihan, asumsi, dan dampak terhadap driver lain:* Deteksi konflik otomatis menurunkan beban revisi jadwal, sedangkan parameter berbasis basis data menjaga sistem tetap adaptif ketika hasil wawancara susulan Ketua Prodi dan Staf Akademik tersedia (`CON-04`).
+
+---
+
+### 3.2 Catatan iterasi 4
+
+#### Langkah 5. Instansiasi elemen, tanggung jawab dan antarmuka
+
+| Elemen | Tanggung jawab | Antarmuka / kontrak |
+| :--- | :--- | :--- |
+| `Scheduling & Conflict Detector` | Memeriksa tabrakan slot waktu dosen/ruang sebelum jadwal disimpan. | `checkConflicts(dosenIds, timeSlot, roomId)` → `ConflictReport`. |
+| `Change Request Workflow` | Mengelola status pergantian penguji/SK (`DIAJUKAN` → `MENUNGGU_PRODI` → `DISETUJUI`/`DITOLAK`). | `submitChangeRequest()`, `decideChangeRequest(reqId, status)`. |
+| `Configurable Rule Engine` | Menyediakan parameter kuota pembimbing, pemetaan bidang ilmu, dan format kode pengajuan. | `getActiveRules(prodiId)`, `updateRules(payload)` (khusus peran `ADMIN`/`KAPRODI`). |
+
+#### Langkah 6. Sketsa view dan keputusan desain
+
+![Sketsa Iterasi 4 - Penjadwalan, Change Request & Rule Engine](../diagrams/exports/03d-iterasi-4.png)
+
+*Gambar 3.4 Sketsa Arsitektur Iterasi 4* • `UC-03`, `QA-04`, `QA-06`, `CON-04` • Memperlihatkan deteksi bentrok jadwal, *workflow* pergantian penguji dengan perlindungan SK lama, serta *rule engine* terisolasi.
+
+| Keputusan / lokasi | Driver | Rasional / asumsi | ID ADR |
+| :--- | :--- | :--- | :--- |
+| Deteksi konflik *time-slot* otomatis & *workflow* pergantian berbasis status | `UC-03`, `QA-04` | SK lama tetap berlaku hingga persetujuan final agar tidak ada celah data yatim. | (Terintegrasi di `ADR-001` & BAB IV) |
+| *Database-driven Rule Catalog* untuk kuota/bidang ilmu/kode | `QA-06`, `CON-04` | Memisahkan perubahan aturan akademik dari siklus rilis kode inti. | (Terintegrasi di `ADR-002` & BAB IV) |
+
+#### Langkah 7. Analisis dan tinjauan
+
+| Driver | Status | Bukti / alasan | Risiko / tindak lanjut |
+| :--- | :--- | :--- | :--- |
+| `UC-03`, `QA-04` | Selesai dirancang | Kontrak deteksi bentrok dan alur *change request* sudah ditetapkan. | Bergantung pada kelengkapan data jadwal mengajar dari *SIMProdi*. |
+| `QA-06`, `CON-04` | Selesai dirancang | Parameter aturan telah terisolasi pada *rule catalog*. | Lakukan verifikasi akhir begitu wawancara `STK-02` & `STK-03` terlaksana. |
+
+*Kesimpulan iterasi:* Seluruh *driver* utama (`UC-01..04`, `QA-01..06`, `CON-01..04`, `CRN-01..04`) telah dirancang ke dalam arsitektur terpadu. Tahap selanjutnya adalah mengonsolidasikan seluruh *view* dan diagram UML 2.5.1 pada **BAB IV**.
