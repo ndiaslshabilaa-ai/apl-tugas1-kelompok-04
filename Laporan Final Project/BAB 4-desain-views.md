@@ -4,7 +4,7 @@
 Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) mengonsolidasikan hasil empat iterasi ADD 3.0 ke dalam pendekatan *brownfield* berbasis ***Modular Monolith*** dengan lapisan ***Anti-Corruption Layer* (`SIMProdi Adapter`)**. Jalur pendaftaran dan unggah berkas dipisahkan melalui *presigned URL* ke *Object Storage* serta antrean asinkron agar respons metadata tetap ringan, sementara repositori dokumen berversi, *logbook* digital, kontrol nilai presisi dengan *pre-submit approval*, deteksi konflik jadwal, dan *immutable audit log* berada di dalam batas modul yang terkelola.
 
 #### 4.1.1 Diagram konteks
-![Diagram Kontekss](../diagram-projek-final/diagram%20Kontekss.drawio.png)
+![Diagram Konteks](../diagram-projek-final/diagram%20kontekss.drawio.png)
 
 *Gambar 4.1 Diagram Konteks Layanan Tugas Akhir (Assignment & Assessment)* • `CON-01`, `UC-01..04`, `QA-01`, `QA-05` • Menunjukkan batas subsistem, aktor manusia (mahasiswa, pembimbing, penguji, ketua prodi, staf akademik, admin TI), serta sistem eksternal (*SIMProdi / Tesis App*, *Object Storage*, *Notification Gateway*)[cite: 1, 2]. *(Sumber: `diagrams/src/04-1-1-context-diagram.puml`.)*
 
