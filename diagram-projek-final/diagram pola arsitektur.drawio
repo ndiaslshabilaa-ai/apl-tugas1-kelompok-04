@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="doySwK2IfnmJS5HeuhIk">
+    <mxGraphModel dx="1244" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml Arch_Pattern\ntitle Gambar 4.13 Pola Arsitektur: Layered + Anti-Corruption Layer [CON-01, QA-06]\n\nskinparam dpi 150\nskinparam backgroundColor #FFFFFF\nskinparam defaultFontName Arial\nskinparam defaultFontSize 11\nskinparam shadowing false\nskinparam componentStyle rectangle\n\nrectangle \&quot;Presentation / API Layer\&quot; as p\nrectangle \&quot;Application / Use-Case Layer\&quot; as a\nrectangle \&quot;Domain Core (Rules, States, Entities)\&quot; as d #EFF6FF\nrectangle \&quot;SIMProdi Adapter (ACL)\&quot; as acl #E2E8F0\nrectangle \&quot;SIMProdi Legacy\&quot; as leg #F3F4F6\n\np --&gt; a : dependensi ke dalam\na --&gt; d : dependensi ke dalam\na --&gt; acl : port/interface\nacl --&gt; leg : translasi DTO\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="doJCfPIR6f_PLqgyY0Vs-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Presentation / API Layer" plantUmlId="n_0" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Presentation / API Layer" id="doJCfPIR6f_PLqgyY0Vs-2">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="202" x="525.86" y="207.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Application / Use-Case Layer" plantUmlId="n_1" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Application / Use-Case Layer" id="doJCfPIR6f_PLqgyY0Vs-3">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="233" x="510.21000000000004" y="332.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Domain Core (Rules, States, Entities)" plantUmlId="n_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EFF6FF;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="Domain Core (Rules, States, Entities)" id="doJCfPIR6f_PLqgyY0Vs-4">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EFF6FF;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="275" x="361" y="457.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SIMProdi Adapter (ACL)" plantUmlId="n_3" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#E2E8F0;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="SIMProdi Adapter (ACL)" id="doJCfPIR6f_PLqgyY0Vs-5">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#E2E8F0;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="190" x="671" y="457.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SIMProdi Legacy" plantUmlId="n_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F3F4F6;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" plantUmlBaseValue="SIMProdi Legacy" id="doJCfPIR6f_PLqgyY0Vs-6">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#F3F4F6;strokeColor=#181818;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="49" width="150" x="691.15" y="582.95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="dependensi ke dalam" plantUmlId="e_5" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="dependensi ke dalam" id="doJCfPIR6f_PLqgyY0Vs-7">
+          <mxCell edge="1" parent="doJCfPIR6f_PLqgyY0Vs-1" source="doJCfPIR6f_PLqgyY0Vs-2" style="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="doJCfPIR6f_PLqgyY0Vs-3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="dependensi ke dalam" plantUmlId="e_6" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="dependensi ke dalam" id="doJCfPIR6f_PLqgyY0Vs-8">
+          <mxCell edge="1" parent="doJCfPIR6f_PLqgyY0Vs-1" source="doJCfPIR6f_PLqgyY0Vs-3" style="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="doJCfPIR6f_PLqgyY0Vs-4">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="83" y="8" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="port/interface" plantUmlId="e_7" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="port/interface" id="doJCfPIR6f_PLqgyY0Vs-9">
+          <mxCell edge="1" parent="doJCfPIR6f_PLqgyY0Vs-1" source="doJCfPIR6f_PLqgyY0Vs-3" style="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="doJCfPIR6f_PLqgyY0Vs-5">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="69" y="23" as="offset" />
+              <Array as="points">
+                <mxPoint x="766" y="411.95" />
+              </Array>
+              <mxPoint x="665.55" y="381.95" as="sourcePoint" />
+              <mxPoint x="766" y="457.95" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="translasi DTO" plantUmlId="e_8" plantUmlBaseStyle="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="translasi DTO" id="doJCfPIR6f_PLqgyY0Vs-10">
+          <mxCell edge="1" parent="doJCfPIR6f_PLqgyY0Vs-1" source="doJCfPIR6f_PLqgyY0Vs-5" style="strokeColor=#181818;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="doJCfPIR6f_PLqgyY0Vs-6">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Gambar 4.13 Pola Arsitektur: Layered + Anti-Corruption Layer [CON-01, QA-06]" plantUmlId="title_9" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" plantUmlBaseValue="Gambar 4.13 Pola Arsitektur: Layered + Anti-Corruption Layer [CON-01, QA-06]" id="doJCfPIR6f_PLqgyY0Vs-11">
+          <mxCell parent="doJCfPIR6f_PLqgyY0Vs-1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="24" width="602" x="310" y="170" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
