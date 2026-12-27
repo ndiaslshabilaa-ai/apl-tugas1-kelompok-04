@@ -1,15 +1,14 @@
 # Lampiran C. Lembar Pembagian Tugas Anggota Final Project
 
+Rekap pembagian tugas (`T01`–`T30`) untuk perancangan ulang *brownfield* Subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) oleh **Kelompok I-04** menggunakan ADD 3.0.
+
 | ID | Item/Topik | PIC | Status | Bukti/Keluaran | Alasan/Tidak lanjut |
 | :-: | :-: | :--- | :-: | :--- | :-: |
-| | | B.Nadia Salsabila (13020240260) | | | | 
-| | | Artika Milad Arhidayah (13020240049) | | | | 
+| |  | B.Nadia Salsabila (13020240260) | | | | 
+| T01 | Penetapan ruang lingkup *brownfield* subsistem | Artika Milad Arhidayah (13020240049) | Selesai | BAB I (`CON-01`, `CON-03`) | - | 
 | | | Andi Naqia Aura WR (13020240279) | | | |
 | | | Annisa Rezky Ashriani (13020240332) | | | | 
 ```
-# Lampiran C. Lembar Pembagian Tugas Anggota Final Project
-
-Rekap pembagian tugas (`T01`–`T30`) untuk perancangan ulang *brownfield* Subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) oleh **Kelompok I-04** menggunakan ADD 3.0.
 
 | ID | Item/Topik | PIC | Status | Bukti/Keluaran | Alasan/Tidak lanjut |
 | :---: | :--- | :--- | :---: | :--- | :--- |
