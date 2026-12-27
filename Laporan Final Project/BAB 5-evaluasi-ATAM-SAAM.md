@@ -1,6 +1,6 @@
-# BAB V. EVALUASI ARSITEKTUR
+# BAB V Evaluasi arsitektur
 
-## 5.1 Evaluasi Arsitektur (ATAM/SAAM)
+### 5.1 Evaluasi arsitektur (ATAM/SAAM)
 
 | Aspek | Isian |
 | :--- | :--- |
@@ -9,7 +9,7 @@
 | **Peserta / tanggal** | Tim perancang Kelompok I-04 / 26-12-2026. |
 | **Artefak desain** | Driver (BAB II), catatan iterasi 1–4 (BAB III), *views* dan diagram (BAB IV), bukti wawancara (Lampiran B). |
 
-### 5.1.1 Analisis Skenario
+#### Analisis skenario
 
 | Skenario | Pendekatan | Sensitivitas / *trade-off* | Risiko (R) / non-risiko (NR) |
 | :--- | :--- | :--- | :--- |
@@ -24,7 +24,7 @@
 - **R-10:** ketersediaan API *SIMProdi* belum diverifikasi, padahal *SIMProdi Adapter* bergantung padanya (`CON-01`).
 - **R-11:** satu unit *deploy* dapat menjadi titik kegagalan tunggal. Mitigasi: instans cadangan, *health check*, dan uji pemulihan *backup*.
 
-### 5.1.2 Bukti dan Hasil per Skenario
+#### Bukti dan hasil per skenario
 
 Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bahwa target tercapai. Seluruh target adalah target desain.
 
@@ -37,7 +37,7 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 | `QA-05` | 100% akses tidak sah ditolak (401/403); 100% *submit*/perubahan nilai dan SK tercatat | Telusur desain (Gambar 3.3, 4.8, 4.10, 4.16) | Terancang; belum diuji | Uji otorisasi negatif per *endpoint* dan kelengkapan *audit log* |
 | `QA-06` | Pembaruan aturan/template ≤ 1 hari kerja tanpa *downtime* layanan utama | Telusur desain (Gambar 3.4, 4.7, 4.13, 4.14) | Terancang; belum diuji | Simulasi perubahan kuota, kode, dan template |
 
-### 5.1.3 Keterbatasan Evaluasi dan Mitigasi
+**Keterbatasan evaluasi dan mitigasi risiko:**
 
 | Keterbatasan | Mitigasi |
 | :--- | :--- |
@@ -48,11 +48,14 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 
 ---
 
-## 5.2 *Architecture Decision Record* (ADR)
+# BAB V / LANJUTAN
+## Keputusan dan pelacakan
+
+### 5.2 Architecture Decision Record (ADR)
 
 *(Catatan: berkas terpisah `ADR-001.md` s.d. `ADR-004.md` tersimpan di folder `ADR-projek-final/` pada repositori Kelompok I-04 dan digabungkan pada **Lampiran A**.)*
 
-### ADR-001
+#### ADR-001 — *Modular Monolith* dengan ACL dan unggah asinkron
 
 | Aspek | Isian |
 | :--- | :--- |
@@ -65,7 +68,7 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 | **Konsekuensi** | (+) Biaya dan kompleksitas terkendali. (−) *Scaling* per aplikasi; antrean perlu dipantau dan memiliki *dead-letter queue*; status perlu ditampilkan kepada pengguna. |
 | **Rujukan** | `QA-03`, `CON-01`, `CON-03`, `CRN-01`; Iterasi 1; `R-MHS-01`, `R-MHS-02`; `ADR-projek-final/ADR-001.md`; memperbarui ADR 001 pada laporan UTS (PDF). |
 
-### ADR-002
+#### ADR-002 — Repositori dokumen berversi, *sanitized rich text*, dan *mobile approval*
 
 | Aspek | Isian |
 | :--- | :--- |
@@ -78,7 +81,7 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 | **Konsekuensi** | (+) Satu sumber dokumen. (−) Biaya penyimpanan, kebijakan retensi, dan pemeliharaan *sanitizer*. |
 | **Rujukan** | `QA-01`, `UC-01`, `UC-02`, `CRN-02`, `CRN-04`; Iterasi 2; `R-MHS-02`, `R-PENG-01`, `R-PEMB-01`; `ADR-projek-final/ADR-002.md`. |
 
-### ADR-003
+#### ADR-003 — *Auto-save* hibrida, *pre-submit*, RBAC, dan *audit log*
 
 | Aspek | Isian |
 | :--- | :--- |
@@ -91,7 +94,7 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 | **Konsekuensi** | (+) Nilai lebih andal dan tertelusur. (−) Langkah tambahan, pengelolaan versi draf, dan perlunya alur revisi nilai terkunci. |
 | **Rujukan** | `UC-04`, `QA-02`, `QA-05`, `CON-02`, `CRN-03`; Iterasi 3; `R-MHS-02`, `R-PENG-01`; `ADR-projek-final/ADR-003.md`; melanjutkan ADR 002 pada laporan UTS (PDF): JWT + RBAC. |
 
-### ADR-004
+#### ADR-004 — Deteksi konflik jadwal, *change request*, dan *rule catalog*
 
 | Aspek | Isian |
 | :--- | :--- |
@@ -106,7 +109,7 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 
 ---
 
-## 5.3 Pelacakan Driver ke Keputusan
+### 5.3 Pelacakan driver ke keputusan
 
 | Driver | Iterasi | Keputusan / ADR | Diagram (Gambar) | Evaluasi / status |
 | :--- | :---: | :--- | :--- | :--- |
@@ -128,3 +131,5 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 | `CRN-02` | 2 | ADR-002 | 3.2, 4.2, 4.7 | Terancang |
 | `CRN-03` | 3 | ADR-003 | 3.3, 4.2, 4.8, 4.16 | Belum diuji |
 | `CRN-04` | 2 | ADR-002 | 3.2, 4.2, 4.7 | Terancang |
+
+Rujukan bukti wawancara primer dan dokumen pendukung tersedia pada **Lampiran B**, sedangkan salinan lengkap seluruh ADR berada pada **Lampiran A** dan folder `ADR-projek-final/`.
