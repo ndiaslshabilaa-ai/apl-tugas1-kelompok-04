@@ -48,7 +48,6 @@ Status **"Terancang"** berarti mekanisme sudah ada dalam desain, bukan bukti bah
 
 ---
 
-# BAB V / LANJUTAN
 ## Keputusan dan pelacakan
 
 ### 5.2 Architecture Decision Record (ADR)
