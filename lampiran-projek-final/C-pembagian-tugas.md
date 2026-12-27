@@ -1,18 +1,5 @@
-# Lampiran C. Lembar Pembagian Tugas Anggota Final Project
-
-Rekap pembagian tugas (`T01`–`T30`) untuk perancangan ulang *brownfield* Subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) oleh **Kelompok I-04** menggunakan ADD 3.0.
-
-| ID | Item/Topik | PIC | Status | Bukti/Keluaran | Alasan/Tidak lanjut |
-| :-: | :-: | :--- | :-: | :--- | :-: |
-| |  | B.Nadia Salsabila (13020240260) | | | | 
-| T01 | Penetapan ruang lingkup *brownfield* subsistem | Artika Milad Arhidayah (13020240049) | Selesai | BAB I (`CON-01`, `CON-03`) | - | 
-| | | Andi Naqia Aura WR (13020240279) | | | |
-| | | Annisa Rezky Ashriani (13020240332) | | | | 
-```
-
 | ID | Item/Topik | PIC | Status | Bukti/Keluaran | Alasan/Tidak lanjut |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| `T01` | Penetapan ruang lingkup *brownfield* subsistem | B.Nadia Salsabila (13020240260) | Selesai | BAB I (`CON-01`, `CON-03`) | — |
 | `T02` | Anonimisasi responden wawancara primer | Artika Milad Arhidayah (13020240049) | Selesai | BAB I, Lampiran B, `bukti-data-final/` | — |
 | `T03` | Pemisahan fakta wawancara vs. asumsi/target UTS | Andi Naqia Aura WR (13020240279) | Selesai | BAB I, BAB V, Lampiran B | — |
 | `T04` | Identifikasi pemangku kepentingan & kesenjangan | Annisa Rezky Ashriani (13020240332) | Selesai | BAB II, `wawancara-05.md`, `wawancara-06.md` | — |
