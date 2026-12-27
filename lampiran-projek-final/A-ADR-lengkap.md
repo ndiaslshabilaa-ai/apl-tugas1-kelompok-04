@@ -1,21 +1,21 @@
 # Lampiran A. ADR lengkap
 
-Seluruh *Architecture Decision Record* (ADR) di bawah ini merupakan catatan keputusan arsitektur lengkap Kelompok I-04 untuk Subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) dengan metode ADD 3.0. Versi berkas terpisah tersedia pada repositori kelompok di direktori `/adr/` (`https://github.com/[akun-atau-org]/[nama-repo]/tree/main/adr`).
+Seluruh *Architecture Decision Record* (ADR) di bawah ini merupakan salinan gabungan dari berkas terpisah di folder `ADR-projek-final/` pada repositori Kelompok I-04 untuk Subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI).
 
 | ID ADR | Judul | Status | Tanggal | Berkas Repositori |
 | :--- | :--- | :--- | :--- | :--- |
-| **ADR-001** | *Modular Monolith* dengan ACL dan Unggah Asinkron | Diterima, menunggu verifikasi prototipe | 2026-12-23 | `adr/ADR-001.md` |
-| **ADR-002** | Repositori Dokumen Berversi, *Sanitized Rich Text*, dan *Mobile Approval* | Diterima, menunggu verifikasi prototipe | 2026-12-25 | `adr/ADR-002.md` |
-| **ADR-003** | *Auto-save* Hibrida, *Pre-submit*, RBAC, dan *Audit Log* | Diterima, menunggu verifikasi prototipe | 2026-12-25 | `adr/ADR-003.md` |
-| **ADR-004** | Deteksi Konflik Jadwal, *Change Request*, dan *Rule Catalog* | Diusulkan, menunggu validasi `STK-02`/`STK-03` | 2026-12-26 | `adr/ADR-004.md` |
+| **ADR-001** | *Modular Monolith* dengan ACL dan Unggah Asinkron | Diterima, menunggu verifikasi prototipe | 2026-12-23 | `ADR-projek-final/ADR-001.md` |
+| **ADR-002** | Repositori Dokumen Berversi, *Sanitized Rich Text*, dan *Mobile Approval* | Diterima, menunggu verifikasi prototipe | 2026-12-25 | `ADR-projek-final/ADR-002.md` |
+| **ADR-003** | *Auto-save* Hibrida, *Pre-submit*, RBAC, dan *Audit Log* | Diterima, menunggu verifikasi prototipe | 2026-12-25 | `ADR-projek-final/ADR-003.md` |
+| **ADR-004** | Deteksi Konflik Jadwal, *Change Request*, dan *Rule Catalog* | Diusulkan, menunggu validasi `STK-02`/`STK-03` | 2026-12-26 | `ADR-004.md` *(di dalam `ADR-projek-final/`)* |
 
 ---
 
 ## A.1 ADR-001: *Modular Monolith* dengan ACL dan Unggah Asinkron
-
 - **Status:** Diterima, menunggu verifikasi prototipe
 - **Tanggal:** 2026-12-23
 - **Pengambil Keputusan:** Kelompok I-04
+- **Berkas:** `ADR-projek-final/ADR-001.md`
 
 **Konteks (*Context*)**  
 Sistem yang dikembangkan merupakan sistem *brownfield* di atas ekosistem *SIMProdi* / *tesis app*, dengan kapasitas operasional TI kampus yang terbatas. Terdapat asumsi lonjakan penggunaan saat periode pendaftaran dan unggah berkas secara serentak (berdasarkan asumsi beban puncak dari laporan UTS, bukan keluhan gagal unggah dari responden `R-MHS-01`/`R-MHS-02`).
@@ -41,10 +41,10 @@ Pendekatan ini lebih sederhana untuk dioperasikan oleh tim TI kampus, menjaga tr
 ---
 
 ## A.2 ADR-002: Repositori Dokumen Berversi, *Sanitized Rich Text*, dan *Mobile Approval*
-
 - **Status:** Diterima, menunggu verifikasi prototipe
 - **Tanggal:** 2026-12-25
 - **Pengambil Keputusan:** Kelompok I-04
+- **Berkas:** `ADR-projek-final/ADR-002.md`
 
 **Konteks (*Context*)**  
 Draf, riwayat revisi, Berita Acara (BA), dan *logbook* masih tersebar di kanal luar seperti WhatsApp, format baris komentar hilang saat tampil di sisi mahasiswa, pencarian template/kode pengajuan membingungkan, dan pembimbing membutuhkan aksi persetujuan cepat di perangkat *mobile*.
@@ -69,10 +69,10 @@ Keputusan ini menyediakan akses dokumen yang terkendali, riwayat revisi dan *log
 ---
 
 ## A.3 ADR-003: *Auto-save* Hibrida, *Pre-submit*, RBAC, dan *Audit Log*
-
 - **Status:** Diterima, menunggu verifikasi prototipe
 - **Tanggal:** 2026-12-25
 - **Pengambil Keputusan:** Kelompok I-04
+- **Berkas:** `ADR-projek-final/ADR-003.md`
 
 **Konteks (*Context*)**  
 Kontrol nilai berbasis *range slider* terlalu sensitif sehingga mudah bergeser, belum tersedia konfirmasi/*approval* sebelum pengiriman nilai, dan isian formulir panjang berisiko hilang saat jaringan tidak stabil atau terjadi *timeout*.
@@ -97,10 +97,10 @@ Keputusan ini bertujuan mengurangi risiko salah input dan transaksi ganda akibat
 ---
 
 ## A.4 ADR-004: Deteksi Konflik Jadwal, *Change Request*, dan *Rule Catalog*
-
 - **Status:** Diusulkan, menunggu validasi `STK-02`/`STK-03`
 - **Tanggal:** 2026-12-26
 - **Pengambil Keputusan:** Kelompok I-04
+- **Berkas:** `ADR-projek-final/ADR-004.md`
 
 **Konteks (*Context*)**  
 Jadwal menguji sering mengalami bentrok dengan jadwal mengajar, pergantian penguji masih dilakukan secara manual, kesesuaian bidang ilmu menghambat penerbitan SK pembimbing, dan aturan akademik antar-semester dapat berubah.
