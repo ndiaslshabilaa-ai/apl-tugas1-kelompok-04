@@ -41,29 +41,29 @@ Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) m
 *Gambar 4.6 Component Diagram (UML 2.5.1)* • `CON-01`, `QA-01`, `QA-03`, `QA-05`, `QA-06` • Menunjukkan kontrak *provided/required interface* antar-komponen dan konektor menuju *SIMProdi Adapter* serta *Object Storage*. *(Sumber: `diagrams/src/04-1-6-component-diagram.puml`.)*
 
 #### 4.1.7 Package diagram
-![Package Diagram Struktur Kode](../diagrams/exports/04-1-7-package-diagram.png)
+![Diagram Package](../diagram-projek-final/diagram%20Package.drawio.png)
 
 *Gambar 4.7 Package Diagram (UML 2.5.1)* • `QA-06`, `CRN-02`, `CRN-04` • Menggambarkan dependensi paket putus-putus antar-lapisan (`api`, `application`, `domain`, `infrastructure/adapter`) tanpa mencampuradukkan paket dengan *node*. *(Sumber: `diagrams/src/04-1-7-package-diagram.puml`.)*
 
 ### 4.1 Representasi diagram
 
 #### 4.1.8 Sequence diagram
-![Sequence Diagram Auto-Save & Pre-Submit Approval](../diagrams/exports/04-1-8-sequence-diagram.png)
+![Diagram Sequence](../diagram-projek-final/diagram%20Sequence.drawio.png)
 
 *Gambar 4.8 Sequence Diagram — Auto-Save Draf & Commit Nilai dengan Pre-Submit Gate* • `QA-02`, `QA-05`, `CRN-03` • Memuat *lifeline*, *alt/opt* guard, *idempotency key*, dan pencatatan *immutable audit log*.
 
 #### 4.1.9 Activity diagram
-![Activity Diagram Penjadwalan & Pergantian Penguji](../diagrams/exports/04-1-9-activity-diagram.png)
+![Diagram Activity](../diagram-projek-final/diagram%20Activity.drawio.png)
 
 *Gambar 4.9 Activity Diagram — Deteksi Konflik Jadwal & Workflow Change Request* • `UC-03`, `QA-04` • Menggunakan *swimlane* lintas peran (Mahasiswa/Dosen, Staf Akademik, Ketua Prodi, Sistem) dengan *guard* keputusan.
 
 #### 4.1.10 State machine diagram
-![State Machine Diagram Siklus Penilaian & SK](../diagrams/exports/04-1-10-state-machine.png)
+![Diagram State Machine](../diagram-projek-final/diagram%20State%20Machine.drawio.png)
 
 *Gambar 4.10 State Machine Diagram — Siklus Status Pengajuan & Penilaian* • `UC-01`, `UC-04`, `QA-04`, `QA-05` • Membedakan status (`DRAFT`, `DIAJUKAN`, `MENUNGGU_PRODI`, `DISETUJUI`, `TERKUNCI_NILAI`, `REVISI_TERAUDIT`) dari aktivitas serta menjaga SK lama tetap aktif hingga persetujuan final.
 
 #### 4.1.11 Deployment diagram
-![Deployment Diagram Infrastruktur Kampus & Cloud](../diagrams/exports/04-1-11-deployment-diagram.png)
+![Diagram Deployment](../diagram-projek-final/diagram%20Deployment.drawio.png)
 
 *Gambar 4.11 Deployment Diagram (UML 2.5.1)* • `CON-01`, `CON-03`, `QA-03`, `QA-05` • Memetakan *node*, *execution environment*, artefak `.jar`/container, dan jalur komunikasi HTTPS/AMQP/JDBC berlabel protokol.
 
@@ -79,23 +79,23 @@ Arsitektur final subsistem *Assignment & Assessment* (Layanan Tugas Akhir UMI) m
 | **Pola desain 2** | *State Pattern* | `SubmissionState`, `DraftState`, `PendingReviewState`, `LockedScoreState` | `UC-04`, `QA-04`, `QA-05` • Mengontrol transisi sah dan mencegah suntingan nilai/SK di luar *guard*. |
 | **Pola desain 3** | *Command / Decorator Pattern* | `SubmitScoreCommand`, `IdempotencyDecorator`, `AuditLogDecorator` | `QA-02`, `QA-05`, `CRN-03` • Menyatukan *idempotency check*, *pre-submit gate*, dan *append-only audit log* secara modular. |
 
-![Diagram Gaya Arsitektur Terpilih](../diagrams/exports/04-2-arch-style.png)
+![Diagram Gaya Arsitektur](../diagram-projek-final/diagram%20Gaya%20Arsitektur.drawio.png)
 
 *Gambar 4.12 Gaya Arsitektur Terpilih* • `CON-01`, `CON-03`, `QA-03` • Sumber: acuan ADD 3.0 & *brownfield* UMI • Legenda: batas *modular monolith*, jalur sinkron vs. asinkron.
 
-![Diagram Pola Arsitektur Terpilih](../diagrams/exports/04-2-arch-pattern.png)
+![Diagram Pola Arsitektur](../diagram-projek-final/diagram%20pola%20arsitektur.drawio.png)
 
 *Gambar 4.13 Pola Arsitektur Terpilih (Layered + ACL)* • `CON-01`, `QA-06` • Arah dependensi satu arah ke dalam (`UI/API → Application → Domain ← Adapter`).
 
-![Diagram Kelas Pola Desain 1 - Strategy](../diagrams/exports/04-2-dp-strategy.png)
+![Diagram Pola Desain 1](../diagram-projek-final/diagram%20Pola%20Desain%201.drawio.png)
 
 *Gambar 4.14 Diagram Kelas Pola Desain 1 (Strategy)* • `QA-06`, `CON-04` • Isolasi aturan validasi akademik, kuota, dan kode pengajuan.
 
-![Diagram Kelas Pola Desain 2 - State](../diagrams/exports/04-2-dp-state.png)
+![Diagram Pola Desain 2](../diagram-projek-final/diagram%20pola%20desain%202.drawio.png)
 
 *Gambar 4.15 Diagram Kelas Pola Desain 2 (State)* • `UC-04`, `QA-04`, `QA-05` • Pengendalian transisi status pengajuan, pergantian penguji, dan penguncian nilai.
 
-![Diagram Kelas Pola Desain 3 - Command Decorator](../diagrams/exports/04-2-dp-decorator.png)
+![Diagram Pola Desain 3](../diagram-projek-final/diagram%20pola%20desain%203.drawio.png)
 
 *Gambar 4.16 Diagram Kelas Pola Desain 3 (Command + Decorator)* • `QA-02`, `QA-05`, `CRN-03` • Penegakan *idempotency*, *pre-submit approval*, dan pencatatan *audit log*.
 
